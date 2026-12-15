@@ -3,345 +3,833 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ali Arbaoui | Portfolio SISR</title>
-    <link rel="stylesheet" href="portfolio1.css">
-    <script src="filters.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <title>Ali Arbaoui · Portfolio BTS SIO option SISR</title>
+    <meta name="description" content="Portfolio BTS SIO option SISR d'Ali Arbaoui (IPSSI Saint-Quentin, alternance chez Vulcain) : parcours de professionnalisation, réalisations professionnelles, couverture du référentiel, épreuve E6, veille et documents.">
+    <meta name="theme-color" content="#0e1519">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add('js')</script>
+    <script src="main.js" defer></script>
+    <script src="fx.js" defer></script>
 </head>
 <body>
 
-    <nav class="navbar">
-    <div class="nav-container">
-        <div class="nav-logo">ALI.<span>SISR</span></div>
-        <ul class="nav-links">
-            <li><a href="#presentation">Accueil</a></li>
-            <li><a href="#missions">Réalisations professionnels</a></li>
-            <li><a href="#table-section">tableau de synthése</a></li>
-            <li><a href="#labo">Dévellopement profesionnel</a></li>
-            <li><a href="#veille">Veille technologique</a></li>
-            
+<canvas id="netbg" aria-hidden="true"></canvas>
+
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<!-- Bandeau visible uniquement avec ?prep dans l'adresse (vue de préparation, jamais montrée au jury) -->
+<div class="prep-banner" id="prep-banner" hidden>
+    <strong>Mode préparation.</strong> Les savoir-faire du référentiel pas encore couverts sont affichés en pointillés. Retirez <code>?prep</code> de l'adresse pour retrouver la vue jury.
+</div>
+
+<!-- ===================== NAVIGATION ===================== -->
+<nav class="nav" aria-label="Navigation principale">
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="wrap nav-inner">
+        <a href="#accueil" class="nav-logo"><span class="prompt">ali@sisr</span>:~$</a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="sr-only">Ouvrir le menu</span>
+        </button>
+        <ul class="nav-links" id="nav-menu">
+            <li><a href="#parcours">Parcours</a></li>
+            <li><a href="#realisations">Réalisations</a></li>
+            <li><a href="#referentiel">Référentiel</a></li>
+            <li><a href="#e6">Épreuve E6</a></li>
+            <li><a href="#devpro">Dév. pro</a></li>
+            <li><a href="#veille">Veille</a></li>
+            <li><a href="#documents">Documents</a></li>
+            <li><button class="cmdk-trigger" type="button" aria-haspopup="dialog"><span>Rechercher</span><kbd>Ctrl K</kbd></button></li>
+            <li><a href="#contact" class="nav-cta">Contact</a></li>
         </ul>
     </div>
 </nav>
-<header id="presentation" class="hero-header">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
 
-    <div class="container-wide hero-grid">
-        <div class="hero-main">
-            <div class="badge-status-vivid">
-                <span class="pulse-dot"></span>
-                En alternance chez Vulcain • SISR
+<!-- ===================== ACCUEIL ===================== -->
+<header id="accueil" class="hero">
+    <div class="hero-aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="wrap hero-grid">
+        <div class="hero-text">
+            <p class="status"><span class="led" aria-hidden="true"></span>En alternance chez Vulcain</p>
+            <h1 class="hero-name">Ali<br>Arbaoui</h1>
+            <div class="cable-strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <p class="hero-cmd" aria-label="Technicien systèmes et réseaux">
+                <span class="prompt" aria-hidden="true">$</span>
+                <span class="typed" data-phrases="technicien systèmes et réseaux|admin Windows Server &amp; Active Directory|pare-feu pfSense configuré ✓|ping master-cybersécurité" aria-hidden="true">technicien systèmes et réseaux</span><span class="cursor" aria-hidden="true"></span>
+            </p>
+            <p class="hero-lead">
+                19 ans, en <strong>BTS SIO option SISR</strong> à l'IPSSI Saint-Quentin.
+                J'installe, je sécurise et je dépanne des infrastructures <strong>Windows Server</strong> et <strong>Linux</strong>.
+                Objectif : un master en cybersécurité.
+            </p>
+            <div class="hero-actions">
+                <a href="#realisations" class="btn btn-primary">Voir mes réalisations</a>
+                <div class="btn-split">
+                    <button class="btn btn-ghost" data-view="ARBAOUI-Ali-cv.pdf" data-title="Curriculum vitae">Mon CV <span class="file-tag">PDF</span></button>
+                    <a href="ARBAOUI-Ali-cv.pdf" download class="btn btn-ghost" aria-label="Télécharger le CV" title="Télécharger le CV">
+                        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </div>
             </div>
-            
-            <h1 class="vivid-title">Ali Arbaoui</h1>
-            <p class="vivid-tagline">Technicien Systèmes et Réseaux</p>
-            
-            <div class="glass-bio">
-                <p> je suis <strong>Ali Arbaoui</strong>, j'ai 19 ans.
-                    Je suis étudiant en <strong>BTS SIO option SISR</strong> à l'IPSSI. 
-                    Mon objectif est d'atteindre le master en cybersécurité.
-                </p>
-            </div>
+            <!-- Chiffres calculés automatiquement à partir du contenu de la page -->
+            <dl class="stats">
+                <div style="--k: var(--c-patrimoine)"><dt>Réalisations</dt><dd data-stat="projects">0</dd></div>
+                <div style="--k: var(--c-presence)"><dt>Compétences du bloc couvertes</dt><dd data-stat="comps">0</dd></div>
+                <div style="--k: var(--c-violet)"><dt>Réalisations E6</dt><dd data-stat="e6">0</dd></div>
+                <div style="--k: var(--c-devpro)"><dt>Sources de veille</dt><dd data-stat="news">0</dd></div>
+            </dl>
         </div>
 
-        <div class="hero-timeline-vivid">
-            <h3 class="vivid-sub">Mon Parcours</h3>
-            <div class="vivid-timeline">
-                <div class="v-step">
-                    <div class="v-marker"></div>
-                    <div class="v-content">
-                        <span class="v-date">2021</span>
-                        <h4>Stage Damart</h4>
-                        <p>Immersion Support IT</p>
-                    </div>
-                </div>
-                <div class="v-step">
-                    <div class="v-marker"></div>
-                    <div class="v-content">
-                        <span class="v-date">2022 - 2025</span>
-                        <h4>Baccalauréat</h4>
-                        <p>Spécialités Maths & NSI</p>
-                        <p>option : Euro-anglais</p>
-                    </div>
-                </div>
-                <div class="v-step active">
-                    <div class="v-marker"></div>
-                    <div class="v-content">
-                        <span class="v-date">Aujourd'hui</span>
-                        <h4>BTS SIO option SISR</h4>
-                        <p>IPSSI Saint-Quentin</p>
-                    </div>
-                </div>
+        <!-- Terminal de présentation (se tape tout seul, voir fx.js) -->
+        <figure class="term" aria-label="Présentation en ligne de commande">
+            <div class="term-bar" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <p>ali@sisr: ~</p>
             </div>
-        </div>
+            <div class="term-body" id="term">
+                <p class="t-line"><span class="t-ps">ali@sisr:~$</span> <span class="t-cmd">Qui je suis</span></p>
+                <p class="t-out">ali.arbaoui · technicien systèmes &amp; réseaux · alternance chez Vulcain</p>
+                <p class="t-line"><span class="t-ps">ali@sisr:~$</span> <span class="t-cmd">Ma formation</span></p>
+                <p class="t-out">BTS SIO option SISR · IPSSI Saint-Quentin</p>
+                <p class="t-line"><span class="t-ps">ali@sisr:~$</span> <span class="t-cmd">Mes réalisations</span></p>
+                <p class="t-out t-ls"><span class="k-1">windows-server/</span> <span class="k-2">active-directory/</span> <span class="k-3">pfsense/</span> <span class="k-4">dns-dhcp/</span> <span class="k-5">debian/</span> <span class="k-6">glpi/</span></p>
+                <p class="t-line"><span class="t-ps">ali@sisr:~$</span> <span class="t-cmd">Mon objectif</span></p>
+                <p class="t-out"> master-cybersecurite.service<br><span class="t-ok">●</span> <span class="t-ok">active (en préparation)</span></p>
+                <p class="t-line t-last"><span class="t-ps">ali@sisr:~$</span> <span class="term-cursor"></span></p>
+            </div>
+            <div class="term-links">
+                <a href="#realisations">./realisations</a>
+                <a href="#referentiel">./referentiel</a>
+                <a href="#veille">./veille</a>
+                <button data-view="ARBAOUI-Ali-cv.pdf" data-title="Curriculum vitae">cv.pdf</button>
+            </div>
+        </figure>
     </div>
 </header>
-        <section id="cv-table-section">
-            <h2 class="title-main">CV</h2>
-            <div class="viewer-container">
-                <div class="viewer-box">
-                    <h3>Curriculum Vitae</h3>
-                    <iframe src="ARBAOUI-Ali-cv.pdf"></iframe>
-                    <a href="ARBAOUI-Ali-cv.pdf" download="ARBAOUI-Ali-cv.pdf" class="btn-download-vivid">Télécharger le CV</a>
-                </div>
-            </div>
-        </section>
-    <main class="container-wide">
-        
-        <section id="skills">
-            <h2 class="title-main">Compétences Techniques et Outils</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>Sécurité, systémes et Réseaux</h3>
-                    <div class="skill-item">
-                        <div class="skill-info"><span>Windows Server 2019 / Active Directory</span><span>: 90%</span></div>
-                        <div class="progress-bg"><div class="progress-fill" style="width: 95%;"></div></div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-info"><span>DNS / TCP/IP / DHCP</span><span>: 90%</span></div>
-                        <div class="progress-bg"><div class="progress-fill" style="width: 90%;"></div></div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-info"><span>Linux Debian</span><span>: 80%</span></div>
-                        <div class="progress-bg"><div class="progress-fill" style="width: 85%;"></div></div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-info"><span>VirtualBox</span><span>: 90%</span></div>
-                        <div class="progress-bg"><div class="progress-fill" style="width: 90%;"></div></div>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>Développement & Web</h3>
-                    <div class="skill-item">
-                        <div class="skill-info"><span>HTML5 / CSS3</span><span>: 90%</span></div>
-                        <div class="progress-bg"><div class="progress-fill" style="width: 90%;"></div></div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-info"><span>Python</span><span>: 80%</span></div>
-                        <div class="progress-bg"><div class="progress-fill" style="width: 80%;"></div></div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-info"><span>JavaScript</span><span>: 70%</span></div>
-                        <div class="progress-bg"><div class="progress-fill" style="width: 70%;"></div></div>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-<section id="missions">
-    <h2 class="title-main">Réalisations Professionnelles</h2>
-
-    <div class="filter-wrapper">
-        <header class="text-center mb-16">
-            
-            <div class="mt-12 flex justify-center gap-6 flex-wrap">
-                <button class="filter-btn ctx-btn active text-xs font-bold uppercase tracking-widest" onclick="filterMissions('ctx', 'all', this)">Tous</button>
-                <button class="filter-btn ctx-btn text-xs font-bold uppercase tracking-widest" onclick="filterMissions('ctx', 'pro', this)">Professionnel</button>
-                <button class="filter-btn ctx-btn text-xs font-bold uppercase tracking-widest" onclick="filterMissions('ctx', 'ecole', this)">École</button>
-                <button class="filter-btn ctx-btn text-xs font-bold uppercase tracking-widest" onclick="filterMissions('ctx', 'perso', this)">Personnel</button>
-                <button class="filter-btn ctx-btn text-xs font-bold uppercase tracking-widest" onclick="filterMissions('ctx', 'E6', this)">E6</button>
-            </div>
-
-            <div class="mt-8 flex justify-center gap-4 md:gap-6 flex-wrap pb-10 border-b border-white/5">
-                <button class="filter-btn comp-btn active text-[10px] font-bold uppercase tracking-widest" onclick="filterMissions('comp', 'all', this)">Tout</button>
-                <button class="filter-btn comp-btn text-[10px] font-bold uppercase tracking-widest" onclick="filterMissions('comp', 'patrimoine', this)">Gérer le patrimoine</button>
-                <button class="filter-btn comp-btn text-[10px] font-bold uppercase tracking-widest" onclick="filterMissions('comp', 'incident', this)">Répondre aux Incidents</button>
-                <button class="filter-btn comp-btn text-[10px] font-bold uppercase tracking-widest" onclick="filterMissions('comp', 'presence', this)">Développer la présence en ligne</button>
-                <button class="filter-btn comp-btn text-[10px] font-bold uppercase tracking-widest" onclick="filterMissions('comp', 'projet', this)">Travailler en mode projet</button>
-                <button class="filter-btn comp-btn text-[10px] font-bold uppercase tracking-widest" onclick="filterMissions('comp', 'service', this)">Mise à disposition d'un service informatique</button>
-            </div>
-        </header>
-
-    <div class="mission-grid-flex"> 
-    <article class="m-card-new project-item" data-segment="pro e6" data-categories="patrimoine service projet"> 
-        <div class="card-header"> 
-            <span class="m-badge">E6 / PRO</span> 
-            <h3>Infrastructure Complète</h3> 
-        </div> 
-        <p>Conception et déploiement d'une infrastructure réseau isolée : Firewall pfSense, contrôleur de domaine AD/DNS et serveur DHCP centralisé.</p> 
-        <div class="project-docs"> 
-            <a href="./documentation-AD.docx" target="_blank" class="btn-doc-link">📄 Documentation installation AD/DNS</a> 
-            <a href="./documentation-DHCP.docx" target="_blank" class="btn-doc-link">📄 Documentation installation DHCP</a> 
-        </div> 
-    </article> 
-    <article class="m-card-new project-item" data-segment="pro" data-categories="incident"> 
-        <div class="card-header"> 
-            <span class="m-badge">PRO</span> 
-            <h3>Support Utilisateur</h3> 
-        </div> 
-        <p>Prise en charge des demandes des utilisateurs : diagnostic, assistance et dépannage matériel et logiciel de proximité, avec suivi et clôture des tickets lors de mon stage.</p> 
-    </article> 
-    <article class="m-card-new project-item" data-segment="pro" data-categories="incident"> 
-        <div class="card-header"> 
-            <span class="m-badge">PRO</span> 
-            <h3>Utilisation de GLPI</h3> 
-        </div> 
-        <p>Gestion du parc informatique avec GLPI : inventaire des équipements, création et suivi des tickets d’incidents, et organisation des demandes des utilisateurs.</p> 
-    </article> 
-    <article class="m-card-new project-item" data-segment="pro" data-categories="incident"> 
-        <div class="card-header"> 
-            <span class="m-badge">PRO</span> 
-            <h3>Utilisation de l'AD</h3> 
-        </div> 
-        <p>Administration d’Active Directory : création et gestion des comptes utilisateurs, des groupes et des droits d’accès aux ressources réseau.</p> 
-    </article> 
-  <article class="m-card-new project-item" data-segment="ecole" data-categories="service projet"> 
-        <div class="card-header"> 
-            <span class="m-badge">ECOLE</span> 
-            <h3>Lab VirtualBox</h3> 
-        </div> 
-        <p>Simulation de réseaux locaux (LAN), test de serveurs DNS et sécurisation des accès Debian via sudoers dans des machines virtuelles.</p> 
-    </article> 
-    <article class="m-card-new project-item" data-segment="ecole perso" data-categories="presence projet"> 
-        <div class="card-header"> 
-            <span class="m-badge">ÉCOLE / PERSO</span> 
-            <h3>Portfolio en ligne</h3> 
-        </div> 
-        <p>Création de mon portfolio SISR en HTML, CSS et JavaScript pour présenter mon parcours, mes réalisations et ma veille technologique.</p> 
-    </article> 
-    <article class="m-card-new project-item" data-segment=" ecole perso" data-categories="presence"> 
-        <div class="card-header"> 
-            <span class="m-badge"> ECOLE / PERSO</span> 
-            <h3>Profils LinkedIn et GitHub</h3> 
-        </div> 
-        <p>Création et mise à jour de mon profil LinkedIn et de mon dépôt GitHub pour présenter mon parcours et mes projets.</p> 
-    </article>
+<!-- Accès rapide aux pièces que le jury consulte pendant l'oral -->
+<nav class="jury" aria-label="Accès rapide pour le jury">
+    <div class="wrap jury-inner">
+        <p>Accès rapide jury</p>
+        <ul>
+            <li><button data-view="tableau-compétences.pdf" data-title="Tableau de synthèse des réalisations professionnelles"><i style="--j: var(--c-patrimoine)"></i>Tableau de synthèse</button></li>
+            <li><a href="#referentiel"><i style="--j: var(--c-presence)"></i>Couverture du référentiel</a></li>
+            <li><a href="#e6"><i style="--j: var(--c-violet)"></i>Réalisations E6</a></li>
+            <li><a href="#devpro"><i style="--j: var(--c-devpro)"></i>Développement professionnel</a></li>
+            <li><button data-view="ARBAOUI-Ali-cv.pdf" data-title="Curriculum vitae"><i style="--j: var(--c-incident)"></i>CV</button></li>
+        </ul>
     </div>
-</section>
-        <section id="table-section">
-            <h2 class="title-main">Tableau de Synthèse</h2>
-            <div class="viewer-container">
-                <div class="viewer-box">
-                    <h3>Tableau de Synthèse</h3>
-                    <iframe src="tableau-compétences.pdf"></iframe>
-                    <a href="tableau-compétences.pdf" download="tableau-compétences.pdf" class="btn-download-vivid">Télécharger le Tableau</a>
+</nav>
+
+<main id="contenu" class="wrap">
+
+    <!-- ===================== PARCOURS DE PROFESSIONNALISATION ===================== -->
+    <section id="parcours" class="section" style="--sec: var(--c-incident)">
+        <p class="path">~/parcours</p>
+        <h2 class="section-title">Parcours de professionnalisation</h2>
+
+        <ol class="timeline">
+            <li>
+                <span class="tl-date">2021</span>
+                <h3>Stage chez Damart</h3>
+                <p>Découverte du support informatique en entreprise.</p>
+            </li>
+            <li>
+                <span class="tl-date">2022 – 2025</span>
+                <h3>Baccalauréat général</h3>
+                <p>Spécialités mathématiques et NSI, section euro anglais.</p>
+            </li>
+            <li class="is-current">
+                <span class="tl-date">2025 – 2027</span>
+                <h3>BTS SIO SISR, IPSSI Saint-Quentin</h3>
+                <p>En alternance au support chez Vulcain.</p>
+            </li>
+            <li class="is-next">
+                <span class="tl-date">Ensuite</span>
+                <h3>Master cybersécurité</h3>
+                <p>Administrateur systèmes et réseaux, puis spécialiste sécurité.</p>
+            </li>
+        </ol>
+
+        <!-- Fiche de l'alternance : à ajuster avec tes vraies dates et missions -->
+        <article class="job spot">
+            <div class="job-head">
+                <div>
+                    <p class="job-kind">Alternance · milieu professionnel</p>
+                    <h3>Vulcain, entreprise d'infogérance</h3>
                 </div>
+                <p class="job-period">Depuis septembre 2025</p>
             </div>
-        </section>
+            <dl class="job-grid">
+                <div><dt>Poste</dt><dd>Technicien support en alternance</dd></div>
+                <div><dt>Missions</dt><dd>Support aux utilisateurs des clients, suivi des tickets, administration des comptes et des droits</dd></div>
+                <div><dt>Environnement</dt><dd>Windows Server, Active Directory, Microsoft 365, pare-feu, GLPI</dd></div>
+                <div><dt>Réalisations liées</dt><dd><a href="#realisations" data-project="support">Support utilisateur</a>, <a href="#realisations" data-project="glpi">GLPI</a>, <a href="#realisations" data-project="ad">Active Directory</a></dd></div>
+            </dl>
+        </article>
 
-        <section id="labo">
-            <h2 class="title-main">Lab Personnel</h2>
-            <div class="lab-container">
-                <div class="lab-text">
-                    <p>Utilisation intensive de <strong>VirtualBox</strong> pour simuler des réseaux locaux (LAN), tester des serveurs DNS et sécuriser des accès Debian via sudoers.</p>
-                </div>
-                <div class="lab-screenshot">
-                    <img src="virtualbox.png" alt="Preuve VirtualBox" class="img-screenshot">
-                    <p class="img-caption">Screenshot de mon interface VirtualBox</p>
-                </div>
+        <div class="skills">
+            <div class="skill-group" style="--g: var(--c-presence)">
+                <h3>Systèmes</h3>
+                <ul class="tags">
+                    <li><a href="#realisations" data-project="infra">Windows Server 2019</a></li>
+                    <li><a href="#realisations" data-project="ad">Active Directory</a></li>
+                    <li><a href="#realisations" data-project="lab">Debian</a></li>
+                    <li><a href="#labo">VirtualBox</a></li>
+                </ul>
             </div>
-        </section>
-<section id="veille">
-    <h2 class="title-main">Veille Technologique</h2>
-    
-
-    <div class="veille-example">
-        <h3>Thème :</strong> l'ordinateur quantique, une menace pour les chiffrements sécurisés comme RSA.</h3>
-        
-    </div>
-
-    <div class="veille-example">
-        <h3>RSA et l'algorithme de Shor</h3>
-        <p><strong>RSA :</strong> on choisit deux nombres premiers secrets p et q, puis on calcule N = p × q. N est public et sert à chiffrer. La clé privée, qui sert à déchiffrer, ne peut se calculer qu'à partir de p et q. Multiplier est facile, mais retrouver p et q à partir de N est impossible en pratique pour un ordinateur classique quand N a environ 600 chiffres (clé de 2 048 bits).</p>
-        <p><strong>Shor (1994) :</strong> l'algorithme utilise l'ordinateur quantique pour trouver la « période » d'une suite de nombres liée à N, étape que les ordinateurs classiques font beaucoup trop lentement. Un simple calcul donne ensuite p et q, et donc la clé privée. Exemple : pour N = 15, on retrouve 15 = 3 × 5.</p>
-    </div>
-
-    <h3>Mes outils de veille</h3>
-    <div class="veille-grid">
-        <div class="v-card">
-            <h4>📡 Google Alertes</h4>
-            <p>Je reçois un e-mail à chaque nouveau contenu sur mes mots-clés : « ordinateur quantique », « cryptographie post-quantique », « algorithme de Shor ».</p>
-            <h4>📡 <a href="https://www.google.fr/alerts" target="_blank" class="veille-link">Google Alertes</a></h4>
+            <div class="skill-group" style="--g: var(--c-patrimoine)">
+                <h3>Réseaux et sécurité</h3>
+                <ul class="tags">
+                    <li><a href="#realisations" data-project="infra">pfSense</a></li>
+                    <li><a href="#realisations" data-project="infra">DNS</a></li>
+                    <li><a href="#realisations" data-project="infra">DHCP</a></li>
+                    <li><a href="#realisations" data-project="infra">TCP/IP</a></li>
+                    <li><a href="#realisations" data-project="lab">sudoers</a></li>
+                </ul>
+            </div>
+            <div class="skill-group" style="--g: var(--c-incident)">
+                <h3>Support et outils</h3>
+                <ul class="tags">
+                    <li><a href="#realisations" data-project="glpi">GLPI</a></li>
+                    <li><a href="#realisations" data-project="support">Diagnostic</a></li>
+                    <li><a href="#realisations" data-project="portfolio">HTML / CSS / JS</a></li>
+                    <li><span>Python</span></li>
+                </ul>
+            </div>
+            <div class="skill-group" style="--g: var(--c-devpro)">
+                <h3>Savoir-être</h3>
+                <ul class="tags">
+                    <li><span>Écoute de l'utilisateur</span></li>
+                    <li><span>Rigueur</span></li>
+                    <li><span>Curiosité</span></li>
+                    <li><span>Anglais (section euro)</span></li>
+                </ul>
+            </div>
         </div>
-        <div class="v-card">
-            <h4>📰 Feedly</h4>
-            <p>J'y rassemble les flux RSS des sites que je suis (arXiv quant-ph, The Quantum Insider, ANSSI, Futura Sciences) dans un seul fil.</p>
-            <h4>📰 <a href="https://feedly.com" target="_blank" class="veille-link">Feedly</a></h4>
-        </div>
-    </div>
-    <div class="veille-example" style="margin-top: 40px;">
-        <h3>Thème : les rançongiciels, une menace persistante pour les entreprises.</h3>
-    </div>
+        <p class="hint">Les compétences soulignées ouvrent le projet où je les ai mises en œuvre.</p>
+    </section>
 
-    <div class="veille-example">
-        <h3>Les rançongiciels et leurs enjeux</h3>
-        <p><strong>Définition :</strong> un rançongiciel (ransomware) est un logiciel malveillant qui bloque l'accès aux fichiers ou aux systèmes d'une organisation, généralement en les chiffrant, puis exige une rançon pour les rendre à nouveau accessibles.</p>
-           </div>
+    <!-- ===================== RÉALISATIONS ===================== -->
+    <section id="realisations" class="section" style="--sec: var(--c-patrimoine)">
+        <p class="path">~/realisations</p>
+        <h2 class="section-title">Réalisations professionnelles</h2>
+        <p class="section-intro">Chaque fiche précise la période, le cadre, l'environnement technologique, les savoir-faire du référentiel mobilisés et les productions associées, comme dans le tableau de synthèse.</p>
 
-    
-
-    <h3 style="margin-top: 30px;">Mes outils de veille</h3>
-    <div class="veille-grid">
-        <div class="v-card">
-            <h4>🛡️ Ransomware.live</h4>
-            <p>Plateforme gratuite et indépendante qui suit en continu les groupes de rançongiciels et leurs victimes dans le monde (depuis avril 2022). Elle m'aide à voir les groupes les plus actifs, les pays et secteurs touchés. Je croise ses données avec les chiffres officiels de l'ANSSI, car les revendications des attaquants ne couvrent pas toutes les attaques.</p>
-            <h4>🛡️ <a href="https://www.ransomware.live" target="_blank" class="veille-link">Ransomware.live</a></h4>
-        </div>
-        <div class="v-card">
-            <h4>📰 Feedly</h4>
-            <p>Lecteur de flux RSS dans lequel je rassemble les sites que je suis sur les rançongiciels (Le Monde Informatique, BleepingComputer, Krebs on Security...) dans un seul fil. Je filtre sur les mots-clés « rançongiciel » et « ransomware » pour ne garder que les articles utiles à ma veille.</p>
-            <h4>📰 <a href="https://feedly.com" target="_blank" class="veille-link">Feedly</a></h4>
-        </div>
-    </div>
-
-   
-</section>
-        <section id="projet-pro">
-            <h2 class="title-main">Projet Professionnel</h2>
-            <div class="pro-grid">
-                <div class="pro-card">
-                    <h4>École Ciblée</h4>
-                    <p>Poursuite en Master à l'<strong>IPSSI</strong> en Cybersécurité.</p>
-                </div>
-                <div class="pro-card">
-                    <h4>Métier Visé</h4>
-                    <p>Administrateur Systèmes et Réseaux ou Expert Sécurité.</p>
+        <div class="filters" role="group" aria-label="Filtrer les réalisations">
+            <div class="filter-row">
+                <span class="filter-label" id="lbl-ctx">Cadre</span>
+                <div class="chips" data-filter="ctx" aria-labelledby="lbl-ctx">
+                    <button class="chip is-active" data-value="all" aria-pressed="true">Tous</button>
+                    <button class="chip" data-value="pro" aria-pressed="false">Milieu professionnel</button>
+                    <button class="chip" data-value="ecole" aria-pressed="false">En formation</button>
+                    <button class="chip" data-value="perso" aria-pressed="false">Personnel</button>
+                    <button class="chip" data-value="e6" aria-pressed="false">Épreuve E6</button>
                 </div>
             </div>
-        </section>
-        <section id="social">
-    <h2 class="title-main">Réseau social professionnel</h2>
-    <div class="social-card">
-        <p>Retrouvez mon parcours détaillé et mon réseau sur LinkedIn :</p>
-        <a href="https://www.linkedin.com/in/ali-arbaoui-6868a738a/" target="_blank" class="btn-linkedin">
-            <img src="linkedin.png" alt="LinkedIn" class="social-img"> LinkedIn | Ali Arbaoui
-        </a>
-        <p>Retrouvez mes projets sur github :</p>
-        <a href="https://github.com/Alisuport" target="_blank" class="btn-linkedin"><img src="github.png" alt="GitHub" class="social-img"> Github | Alisuport</a>
+            <div class="filter-row">
+                <span class="filter-label" id="lbl-comp">Compétence</span>
+                <div class="chips" data-filter="comp" aria-labelledby="lbl-comp">
+                    <button class="chip is-active" data-value="all" aria-pressed="true">Toutes</button>
+                    <button class="chip" data-value="patrimoine" aria-pressed="false"><i class="c c-patrimoine"></i>Patrimoine</button>
+                    <button class="chip" data-value="incident" aria-pressed="false"><i class="c c-incident"></i>Incidents</button>
+                    <button class="chip" data-value="presence" aria-pressed="false"><i class="c c-presence"></i>Présence en ligne</button>
+                    <button class="chip" data-value="projet" aria-pressed="false"><i class="c c-projet"></i>Mode projet</button>
+                    <button class="chip" data-value="service" aria-pressed="false"><i class="c c-service"></i>Service informatique</button>
+                    <button class="chip" data-value="devpro" aria-pressed="false"><i class="c c-devpro"></i>Développement pro</button>
+                </div>
+            </div>
+            <p class="filter-count" aria-live="polite"><span id="count">0</span> réalisations</p>
+        </div>
+
+        <!--
+            POUR AJOUTER UNE RÉALISATION : copie un <article> et remplis
+            - data-id     : identifiant unique (sert aux liens et à l'adresse #projet-xxx)
+            - data-ctx    : pro / ecole / perso / e6 (plusieurs possibles)
+            - data-period : période affichée (reprends celle du tableau de synthèse)
+            - data-sub    : codes des savoir-faire du référentiel mobilisés (liste dans main.js, objet SUBS)
+                            P1-P6 patrimoine · I1-I3 incidents · W1-W3 présence en ligne
+                            J1-J3 mode projet · S1-S3 service · D1-D4 développement pro
+              → les 6 compétences, la matrice, les compteurs et le référentiel se calculent tout seuls.
+            - .tools      : environnement technologique
+            - .details    : contenu de la fiche détaillée (contexte, ce que j'ai fait, productions)
+        -->
+        <div class="projects" id="projects">
+
+            <article class="project" data-id="infra" data-ctx="pro e6" data-period="2025 – 2026" data-sub="P1 P3 J1 J2 S1 S2">
+                <p class="project-ctx">Milieu professionnel · Épreuve E6</p>
+                <h3>Infrastructure complète</h3>
+                <p>Conception et déploiement d'une infrastructure réseau isolée : pare-feu pfSense, contrôleur de domaine AD/DNS et serveur DHCP centralisé.</p>
+                <ul class="tools"><li>pfSense</li><li>Windows Server 2019</li><li>AD DS</li><li>DNS</li><li>DHCP</li><li>VirtualBox</li></ul>
+                <button class="project-open">Voir la fiche</button>
+                <div class="details" hidden>
+                    <h4>Contexte et besoin</h4>
+                    <p>Mettre en place un réseau d'entreprise isolé, avec un point d'entrée filtré et une gestion centralisée des comptes et des adresses IP.</p>
+                    <h4>Ce que j'ai fait</h4>
+                    <ul>
+                        <li>Définition du plan d'adressage et recensement des machines de l'infrastructure.</li>
+                        <li>Installation et configuration du pare-feu pfSense (interfaces WAN et LAN, règles de filtrage).</li>
+                        <li>Promotion d'un Windows Server 2019 en contrôleur de domaine avec le rôle DNS.</li>
+                        <li>Installation du rôle DHCP, création et activation de l'étendue.</li>
+                        <li>Tests depuis un poste client : bail DHCP, résolution DNS, jonction au domaine.</li>
+                    </ul>
+                    <h4>Productions et accès aux ressources</h4>
+                    <ul class="doc-links">
+                        <li><a href="documentation-AD.docx" download>Procédure d'installation AD/DNS <span class="file-tag">DOCX</span></a></li>
+                        <li><a href="documentation-DHCP.docx" download>Procédure d'installation DHCP <span class="file-tag">DOCX</span></a></li>
+                        <!-- Ajoute ici ta fiche descriptive E6 (annexe VII-1-A) une fois remplie :
+                        <li><a href="fiche-E6-infrastructure.pdf" target="_blank" rel="noopener">Fiche descriptive E6 <span class="file-tag">PDF</span></a></li> -->
+                    </ul>
+                </div>
+            </article>
+
+            <article class="project" data-id="support" data-ctx="pro" data-period="2025 – 2026" data-sub="I1 I2 S3">
+                <p class="project-ctx">Milieu professionnel</p>
+                <h3>Support utilisateur</h3>
+                <p>Prise en charge des demandes : diagnostic, assistance et dépannage matériel et logiciel de proximité, avec suivi et clôture des tickets.</p>
+                <ul class="tools"><li>Windows</li><li>Microsoft 365</li><li>Prise en main à distance</li><li>GLPI</li></ul>
+                <button class="project-open">Voir la fiche</button>
+                <div class="details" hidden>
+                    <h4>Contexte et besoin</h4>
+                    <p>Support de proximité auprès des utilisateurs, dans le cadre de mon alternance.</p>
+                    <h4>Ce que j'ai fait</h4>
+                    <ul>
+                        <li>Qualification de la demande et diagnostic du problème.</li>
+                        <li>Dépannage matériel et logiciel, sur place ou à distance.</li>
+                        <li>Explication de la solution à l'utilisateur et clôture du ticket avec lui.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="project" data-id="glpi" data-ctx="pro" data-period="2025 – 2026" data-sub="P1 I1">
+                <p class="project-ctx">Milieu professionnel</p>
+                <h3>Utilisation de GLPI</h3>
+                <p>Gestion du parc avec GLPI : inventaire des équipements, création et suivi des tickets d'incident, organisation des demandes.</p>
+                <ul class="tools"><li>GLPI</li><li>Inventaire</li><li>ITIL</li></ul>
+                <button class="project-open">Voir la fiche</button>
+                <div class="details" hidden>
+                    <h4>Ce que j'ai fait</h4>
+                    <ul>
+                        <li>Inventaire et mise à jour des équipements du parc.</li>
+                        <li>Création, priorisation et suivi des tickets d'incident et de demande.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="project" data-id="ad" data-ctx="pro" data-period="2025 – 2026" data-sub="P3 I2 S3">
+                <p class="project-ctx">Milieu professionnel</p>
+                <h3>Utilisation de l'AD</h3>
+                <p>Administration d'Active Directory : création et gestion des comptes, des groupes et des droits d'accès aux ressources réseau.</p>
+                <ul class="tools"><li>Active Directory</li><li>Groupes</li><li>Droits NTFS</li></ul>
+                <button class="project-open">Voir la fiche</button>
+                <div class="details" hidden>
+                    <h4>Ce que j'ai fait</h4>
+                    <ul>
+                        <li>Création et désactivation de comptes utilisateurs, réinitialisation de mots de passe.</li>
+                        <li>Gestion des groupes et des droits d'accès aux dossiers partagés.</li>
+                        <li>Accompagnement des utilisateurs lors de leur première connexion.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="project" data-id="lab" data-ctx="ecole" data-period="2025 – 2026" data-sub="J2 S1 S2 D1">
+                <p class="project-ctx">En formation</p>
+                <h3>Lab VirtualBox</h3>
+                <p>Simulation de réseaux locaux, tests de serveurs DNS et sécurisation des accès Debian via sudoers dans des machines virtuelles.</p>
+                <ul class="tools"><li>VirtualBox</li><li>Debian</li><li>sudoers</li><li>DNS</li></ul>
+                <button class="project-open">Voir la fiche</button>
+                <div class="details" hidden>
+                    <h4>Ce que j'ai fait</h4>
+                    <ul>
+                        <li>Création de réseaux internes entre plusieurs VM.</li>
+                        <li>Mise en place et test d'un serveur DNS.</li>
+                        <li>Restriction des droits d'administration sous Debian avec sudoers.</li>
+                    </ul>
+                    <p class="details-more"><a href="#labo" class="close-and-go">Voir mon environnement de test</a></p>
+                </div>
+            </article>
+
+            <article class="project" data-id="portfolio" data-ctx="ecole perso" data-period="2025 – 2026" data-sub="W1 W3 J1 J2 D3">
+                <p class="project-ctx">En formation · Personnel</p>
+                <h3>Portfolio en ligne</h3>
+                <p>Conception de ce portfolio en HTML, CSS et JavaScript pour présenter mon parcours, mes réalisations et ma veille.</p>
+                <ul class="tools"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul>
+                <button class="project-open">Voir la fiche</button>
+                <div class="details" hidden>
+                    <h4>Ce que j'ai fait</h4>
+                    <ul>
+                        <li>Analyse des attendus de l'épreuve E5 et choix de la structure du site.</li>
+                        <li>Développement de filtres par cadre et par compétence, d'une matrice de couverture du référentiel et d'une visionneuse de documents.</li>
+                        <li>Mise en ligne et mises à jour régulières.</li>
+                    </ul>
+                    <ul class="doc-links">
+                        <li><a href="https://github.com/Alisuport" target="_blank" rel="noopener">Code source sur GitHub</a></li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="project" data-id="reseaux" data-ctx="ecole perso" data-period="2025 – 2026" data-sub="W1 D3 D4">
+                <p class="project-ctx">En formation · Personnel</p>
+                <h3>Profils LinkedIn et GitHub</h3>
+                <p>Création et mise à jour de mon profil LinkedIn et de mon dépôt GitHub pour présenter mon parcours et mes projets.</p>
+                <ul class="tools"><li>LinkedIn</li><li>GitHub</li></ul>
+                <button class="project-open">Voir la fiche</button>
+                <div class="details" hidden>
+                    <ul class="doc-links">
+                        <li><a href="https://www.linkedin.com/in/ali-arbaoui-6868a738a/" target="_blank" rel="noopener">Mon profil LinkedIn</a></li>
+                        <li><a href="https://github.com/Alisuport" target="_blank" rel="noopener">Mon GitHub, Alisuport</a></li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="project" data-id="veille" data-ctx="ecole perso" data-period="2025 – 2027" data-sub="D2 D1">
+                <p class="project-ctx">En formation · Personnel</p>
+                <h3>Veille technologique</h3>
+                <p>Veille continue sur deux sujets, l'ordinateur quantique face au chiffrement RSA et les rançongiciels, avec des sources officielles vérifiées.</p>
+                <ul class="tools"><li>Google Alertes</li><li>Feedly</li><li>Ransomware.live</li><li>ANSSI</li></ul>
+                <button class="project-open">Voir la fiche</button>
+                <div class="details" hidden>
+                    <h4>Ce que j'ai fait</h4>
+                    <ul>
+                        <li>Mise en place d'alertes et de flux RSS sur mes deux sujets.</li>
+                        <li>Tri et vérification des informations auprès de l'ANSSI, du CERT-FR et du NIST.</li>
+                        <li>Synthèse datée et sourcée dans un fil d'actualité.</li>
+                    </ul>
+                    <p class="details-more"><a href="#veille" class="close-and-go">Voir ma veille</a></p>
+                </div>
+            </article>
+        </div>
+
+        <div class="empty" id="empty" hidden>
+            <p>Aucune réalisation ne correspond à ces deux filtres.</p>
+            <button class="btn btn-ghost" id="reset-filters">Réinitialiser les filtres</button>
+        </div>
+    </section>
+
+    <!-- ===================== RÉFÉRENTIEL ===================== -->
+    <section id="referentiel" class="section" style="--sec: var(--c-presence)">
+        <p class="path">~/referentiel</p>
+        <h2 class="section-title">Couverture du référentiel</h2>
+        <p class="section-intro">Bloc 1 « Support et mise à disposition de services informatiques ». Les réalisations couvrent ensemble les six compétences ; chaque savoir-faire coché est lié aux réalisations qui le prouvent.</p>
+
+        <div class="view-toggle" role="group" aria-label="Affichage du référentiel">
+            <button class="is-active" data-view-mode="tiles" aria-pressed="true">Compétences détaillées</button>
+            <button data-view-mode="matrix" aria-pressed="false">Matrice de couverture</button>
+        </div>
+
+        <!-- Rempli automatiquement à partir des data-sub des réalisations -->
+        <div class="ref-grid" id="ref-tiles"></div>
+
+        <div class="matrix-wrap" id="ref-matrix" hidden>
+            <table class="matrix">
+                <caption class="sr-only">Couverture des compétences du référentiel par réalisation</caption>
+                <thead></thead>
+                <tbody></tbody>
+                <tfoot></tfoot>
+            </table>
+        </div>
+    </section>
+
+    <!-- ===================== ÉPREUVE E6 ===================== -->
+    <section id="e6" class="section" style="--sec: var(--c-violet)">
+        <p class="path">~/e6</p>
+        <h2 class="section-title">Épreuve E6, administration des systèmes et des réseaux</h2>
+        <p class="section-intro">Les réalisations retenues pour l'épreuve pratique, avec l'accès aux documents et ressources mentionné sur les fiches descriptives.</p>
+        <!-- Rempli automatiquement avec les réalisations marquées e6 dans data-ctx -->
+        <div class="e6-list" id="e6-list"></div>
+    </section>
+
+    <!-- ===================== DÉVELOPPEMENT PROFESSIONNEL ===================== -->
+    <section id="devpro" class="section" style="--sec: var(--c-devpro)">
+        <p class="path">~/developpement-pro</p>
+        <h2 class="section-title">Organiser son développement professionnel</h2>
+        <p class="section-intro">Les quatre savoir-faire de cette compétence, et où les retrouver dans le portfolio.</p>
+
+        <div class="devpro-grid">
+            <a class="dp spot" href="#labo" style="--d: var(--c-violet)">
+                <span class="dp-code">D1</span>
+                <h3>Environnement d'apprentissage personnel</h3>
+                <p>Mon lab VirtualBox pour reproduire et tester les infrastructures avant de les documenter.</p>
+                <span class="dp-go">Voir le labo</span>
+            </a>
+            <a class="dp spot" href="#veille" style="--d: var(--c-devpro)">
+                <span class="dp-code">D2</span>
+                <h3>Veille informationnelle</h3>
+                <p>Deux sujets suivis avec Google Alertes, Feedly et Ransomware.live, vérifiés auprès de sources officielles.</p>
+                <span class="dp-go">Voir la veille</span>
+            </a>
+            <a class="dp spot" href="https://www.linkedin.com/in/ali-arbaoui-6868a738a/" target="_blank" rel="noopener" style="--d: var(--c-presence)">
+                <span class="dp-code">D3</span>
+                <h3>Identité professionnelle</h3>
+                <p>Profil LinkedIn, dépôt GitHub et ce portfolio, tenus à jour.</p>
+                <span class="dp-go">Voir LinkedIn</span>
+            </a>
+            <div class="dp spot" style="--d: var(--c-incident)">
+                <span class="dp-code">D4</span>
+                <h3>Projet professionnel</h3>
+                <p>Poursuite en master cybersécurité à l'IPSSI, pour devenir administrateur systèmes et réseaux puis spécialiste sécurité.</p>
+            </div>
+        </div>
+
+        <!--
+            CERTIFICATIONS ET MOOC : décommente et complète quand tu en obtiens.
+            Ce sont de bonnes preuves pour D1 (environnement d'apprentissage).
+        <h3 class="sub-title">Certifications et formations en ligne</h3>
+        <ul class="certs">
+            <li><span class="cert-org">ANSSI</span><strong>SecNumacadémie</strong><span class="cert-date">mois année</span><a href="attestation-secnum.pdf" target="_blank" rel="noopener">Attestation</a></li>
+            <li><span class="cert-org">CNIL</span><strong>MOOC L'atelier RGPD</strong><span class="cert-date">mois année</span><a href="attestation-cnil.pdf" target="_blank" rel="noopener">Attestation</a></li>
+        </ul>
+        -->
+    </section>
+
+    <!-- ===================== LABO ===================== -->
+    <section id="labo" class="section" style="--sec: var(--c-violet)">
+        <p class="path">~/labo</p>
+        <h2 class="section-title">Environnement de test</h2>
+        <p class="section-intro">Mon lab VirtualBox, où je reproduis l'infrastructure avant de la documenter.</p>
+        <!-- Adapte les noms, systèmes et rôles à tes vraies machines -->
+        <div class="lab">
+            <ul class="vm-grid">
+                <li class="vm vm-fw"><span class="vm-state" title="Machine allumée"></span><p class="vm-name">PFSENSE-FW</p><p class="vm-os">pfSense CE</p><p class="vm-role">Pare-feu, passerelle, NAT</p></li>
+                <li class="vm vm-win"><span class="vm-state"></span><p class="vm-name">SRV-AD01</p><p class="vm-os">Windows Server 2019</p><p class="vm-role">Contrôleur de domaine, DNS</p></li>
+                <li class="vm vm-win"><span class="vm-state"></span><p class="vm-name">SRV-DHCP</p><p class="vm-os">Windows Server 2019</p><p class="vm-role">Serveur DHCP</p></li>
+                <li class="vm vm-linux"><span class="vm-state"></span><p class="vm-name">DEB-01</p><p class="vm-os">Debian</p><p class="vm-role">Tests DNS, droits sudoers</p></li>
+                <li class="vm vm-client"><span class="vm-state is-off"></span><p class="vm-name">CLIENT-01</p><p class="vm-os">Windows (poste client)</p><p class="vm-role">Jonction au domaine, tests</p></li>
+            </ul>
+            <figure class="lab-shot">
+                <img src="virtualbox.png" alt="Capture de mon interface VirtualBox avec les machines du lab" loading="lazy">
+                <figcaption>Capture de mon gestionnaire VirtualBox.</figcaption>
+            </figure>
+        </div>
+    </section>
+    <section id="labo" class="section" style="--sec: var(--c-violet)">
+        <p class="path">Baie informatique</p>
+        <h2 class="section-title">Proxmox</h2>
+        <p class="section-intro">La baie informatique que j'ai produit en cours pour compléter l'epreuve E6.</p>
+        <!-- Adapte les noms, systèmes et rôles à tes vraies machines -->
+        <div class="lab">
+            <ul class="vm-grid">
+                <li class="vm vm-fw"><span class="vm-state" title="Machine allumée"></span><p class="vm-name">PFSENSE-FW</p><p class="vm-os">pfSense CE</p><p class="vm-role">Pare-feu, passerelle, NAT</p></li>
+                <li class="vm vm-win"><span class="vm-state"></span><p class="vm-name">SRV-AD01</p><p class="vm-os">Windows Server 2019</p><p class="vm-role">Contrôleur de domaine, DNS</p></li>
+                <li class="vm vm-win"><span class="vm-state"></span><p class="vm-name">SRV-DHCP</p><p class="vm-os">Windows Server 2019</p><p class="vm-role">Serveur DHCP</p></li>
+                <li class="vm vm-linux"><span class="vm-state"></span><p class="vm-name">DEB-01</p><p class="vm-os">Debian</p><p class="vm-role">Tests DNS, droits sudoers</p></li>
+                <li class="vm vm-client"><span class="vm-state is-off"></span><p class="vm-name">CLIENT-01</p><p class="vm-os">Windows (poste client)</p><p class="vm-role">Jonction au domaine, tests</p></li>
+            </ul>
+            <figure class="lab-shot">
+                <img src="proxmox.png" alt="Capture de mon interface Proxmox avec les machines du lab" loading="lazy">
+                <figcaption>Capture de mon gestionnaire Proxmox.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- ===================== VEILLE ===================== -->
+    <section id="veille" class="section" style="--sec: var(--c-devpro)">
+        <p class="path">~/veille</p>
+        <h2 class="section-title">Veille technologique</h2>
+
+        <div class="tabs" role="tablist" aria-label="Sujets de veille">
+            <button role="tab" id="tab-quantique" aria-controls="panel-quantique" aria-selected="true">Ordinateur quantique et RSA</button>
+            <button role="tab" id="tab-ransom" aria-controls="panel-ransom" aria-selected="false" tabindex="-1">Rançongiciels</button>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="panel-quantique" aria-labelledby="tab-quantique">
+            <p class="veille-question">L'ordinateur quantique menace-t-il les chiffrements comme RSA ?</p>
+            <div class="veille-grid">
+                <div class="veille-body">
+                    <h3>RSA</h3>
+                    <p>On choisit deux nombres premiers secrets p et q, puis on calcule N = p × q. N est public et sert à chiffrer. La clé privée, qui sert à déchiffrer, ne se calcule qu'à partir de p et q. Multiplier est facile, mais retrouver p et q à partir de N est impossible en pratique pour un ordinateur classique quand N fait environ 600 chiffres (clé de 2&nbsp;048 bits).</p>
+                    <h3>L'algorithme de Shor (1994)</h3>
+                    <p>Il utilise l'ordinateur quantique pour trouver la « période » d'une suite de nombres liée à N, étape que les ordinateurs classiques font beaucoup trop lentement. Un calcul simple donne ensuite p et q, donc la clé privée. Exemple : pour N = 15, on retrouve 15 = 3 × 5.</p>
+                    <h3>Ce que j'en retiens</h3>
+                    <ul>
+                        <li>Les machines actuelles ne cassent pas encore RSA-2048, mais des données chiffrées aujourd'hui peuvent être stockées pour être déchiffrées plus tard.</li>
+                        <li>La parade est la cryptographie post-quantique, déployée d'abord en mode hybride (algorithme classique + post-quantique).</li>
+                        <li>Pour un administrateur, l'enjeu est d'inventorier où RSA est utilisé (VPN, certificats, SSH) pour préparer la migration.</li>
+                    </ul>
+                </div>
+                <aside class="veille-tools">
+                    <h3>Mes outils</h3>
+                    <dl>
+                        <dt><a href="https://www.google.fr/alerts" target="_blank" rel="noopener">Google Alertes</a></dt>
+                        <dd>Alertes sur « ordinateur quantique », « cryptographie post-quantique », « algorithme de Shor ».</dd>
+                        <dt><a href="https://feedly.com" target="_blank" rel="noopener">Feedly</a></dt>
+                        <dd>arXiv quant-ph, The Quantum Insider, l'ANSSI et Futura Sciences dans un seul fil.</dd>
+                    </dl>
+                    <p class="tags-line">#postquantique #RSA #Shor #ANSSI</p>
+                </aside>
+            </div>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="panel-ransom" aria-labelledby="tab-ransom" hidden>
+            <p class="veille-question">Pourquoi les rançongiciels restent-ils une menace majeure pour les entreprises ?</p>
+            <div class="veille-grid">
+                <div class="veille-body">
+                    <h3>Définition</h3>
+                    <p>Un rançongiciel (ransomware) est un logiciel malveillant qui bloque l'accès aux fichiers ou aux systèmes d'une organisation, généralement en les chiffrant, puis exige une rançon pour les rendre à nouveau accessibles.</p>
+                    <h3>Ce que j'en retiens</h3>
+                    <ul>
+                        <li>Les attaquants misent de plus en plus sur le vol de données et la menace de les publier (double extorsion), pas seulement sur le chiffrement.</li>
+                        <li>Entrées fréquentes : identifiants volés, accès distants exposés, logiciels non mis à jour, hameçonnage.</li>
+                        <li>Protections de base pour un technicien : sauvegardes déconnectées et testées, MFA, mises à jour, comptes administrateurs séparés.</li>
+                    </ul>
+                </div>
+                <aside class="veille-tools">
+                    <h3>Mes outils</h3>
+                    <dl>
+                        <dt><a href="https://www.ransomware.live" target="_blank" rel="noopener">Ransomware.live</a></dt>
+                        <dd>Suivi des groupes et de leurs victimes. Je croise avec les chiffres de l'ANSSI, car les revendications des attaquants ne couvrent pas toutes les attaques.</dd>
+                        <dt><a href="https://feedly.com" target="_blank" rel="noopener">Feedly</a></dt>
+                        <dd>Le Monde Informatique, BleepingComputer, Krebs on Security, filtrés sur « rançongiciel ».</dd>
+                    </dl>
+                    <p class="tags-line">#ransomware #extorsion #sauvegarde #ANSSI</p>
+                </aside>
+            </div>
+        </div>
+
+        <h3 class="sub-title">Ma méthode</h3>
+        <ol class="method">
+            <li><span class="step" style="--s: var(--c-presence)">1</span><h4>Recevoir</h4><p>Les alertes et flux RSS arrivent dans Google Alertes et Feedly.</p></li>
+            <li><span class="step" style="--s: var(--c-incident)">2</span><h4>Trier</h4><p>Je garde ce qui concerne un administrateur systèmes et réseaux.</p></li>
+            <li><span class="step" style="--s: var(--c-patrimoine)">3</span><h4>Vérifier</h4><p>Je recoupe avec une source officielle : ANSSI, CERT-FR, NIST.</p></li>
+            <li><span class="step" style="--s: var(--c-devpro)">4</span><h4>Synthétiser</h4><p>J'ajoute l'info datée au fil ci-dessous avec sa source.</p></li>
+        </ol>
+
+        <!-- Fil d'actualité : ajoute une entrée en copiant un <li> (data-topic = quantique ou ransom) -->
+        <div class="news-head">
+            <h3 class="sub-title">Fil d'actualité</h3>
+            <div class="chips" data-news-filter>
+                <button class="chip is-active" data-value="all" aria-pressed="true">Tout</button>
+                <button class="chip" data-value="quantique" aria-pressed="false">Quantique</button>
+                <button class="chip" data-value="ransom" aria-pressed="false">Rançongiciels</button>
+            </div>
+        </div>
+        <ol class="news" id="news">
+            <li data-topic="quantique">
+                <time datetime="2026-09-03">3 sept. 2026</time>
+                <div>
+                    <h4>L'ANSSI et le G7 appellent à lancer la transition post-quantique</h4>
+                    <p>Appel à action commun : les organisations publiques et privées doivent se préparer dès maintenant.</p>
+                    <a href="https://cyber.gouv.fr/actualites/transition-post-quantique-lanssi-et-ses-partenaires-du-g7-publient-un-appel-a-action/" target="_blank" rel="noopener">cyber.gouv.fr</a>
+                </div>
+            </li>
+            <li data-topic="ransom">
+                <time datetime="2026-08">Août 2026</time>
+                <div>
+                    <h4>Nouvelle version du rapport « État de la menace rançongiciel » de l'ANSSI</h4>
+                    <p>Le rapport détaille notamment la phase de post-exploitation d'une attaque.</p>
+                    <a href="https://www.it-connect.fr/etat-de-la-menace-rancongiciel-le-nouveau-rapport-de-lanssi/" target="_blank" rel="noopener">IT-Connect</a>
+                </div>
+            </li>
+            <li data-topic="ransom">
+                <time datetime="2026-07">Juil. 2026</time>
+                <div>
+                    <h4>L'ANSSI publie un guide sur la gestion des attaques par rançongiciel</h4>
+                    <p>Point clé : les sauvegardes elles-mêmes peuvent être touchées par le rançongiciel.</p>
+                    <a href="https://www.it-connect.fr/lanssi-un-nouveau-guide-sur-la-gestion-des-attaques-de-ransomware/" target="_blank" rel="noopener">IT-Connect</a>
+                </div>
+            </li>
+            <li data-topic="quantique">
+                <time datetime="2026-06-16">16 juin 2026</time>
+                <div>
+                    <h4>L'ANSSI ne certifiera plus de produits non résistants au quantique à partir de 2027</h4>
+                    <p>Annonce faite à la conférence France Quantum 2026.</p>
+                    <a href="https://thequantuminsider.com/2026/06/18/france-says-it-will-wont-certify-security-products-that-arent-quantum-resistent-starting-in-2027/" target="_blank" rel="noopener">The Quantum Insider</a>
+                </div>
+            </li>
+            <li data-topic="ransom">
+                <time datetime="2026-03-11">11 mars 2026</time>
+                <div>
+                    <h4>Panorama de la cybermenace 2025 de l'ANSSI</h4>
+                    <p>128 compromissions par rançongiciel en 2025 contre 141 en 2024, mais les exfiltrations de données passent de 130 à 196.</p>
+                    <a href="https://cyber.gouv.fr/actualites/panorama-de-la-cybermenace-2025/" target="_blank" rel="noopener">cyber.gouv.fr</a>
+                </div>
+            </li>
+            <li data-topic="quantique">
+                <time datetime="2026-02-02">2 févr. 2026</time>
+                <div>
+                    <h4>Fiches ANSSI pour passer TLS 1.3, IPsec et SSH au post-quantique</h4>
+                    <p>Des recommandations concrètes pour les protocoles qu'un administrateur gère au quotidien.</p>
+                    <a href="https://cyber.gouv.fr/enjeux-technologiques/cryptographie-post-quantique/" target="_blank" rel="noopener">cyber.gouv.fr</a>
+                </div>
+            </li>
+            <li data-topic="quantique">
+                <time datetime="2025-03-11">11 mars 2025</time>
+                <div>
+                    <h4>Le NIST sélectionne HQC comme cinquième algorithme post-quantique</h4>
+                    <p>Un algorithme de secours pour l'établissement de clés, en complément de ML-KEM.</p>
+                    <a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption" target="_blank" rel="noopener">NIST</a>
+                </div>
+            </li>
+            <li data-topic="quantique">
+                <time datetime="2024-12-09">9 déc. 2024</time>
+                <div>
+                    <h4>Google présente Willow, une puce quantique de 105 qubits</h4>
+                    <p>Une avancée sur la correction d'erreurs, encore très loin de casser RSA.</p>
+                    <a href="https://blog.google/technology/research/google-willow-quantum-chip/" target="_blank" rel="noopener">Google</a>
+                </div>
+            </li>
+            <li data-topic="quantique">
+                <time datetime="2024-08-13">13 août 2024</time>
+                <div>
+                    <h4>Le NIST publie les trois premiers standards post-quantiques</h4>
+                    <p>FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) et FIPS 205 (SLH-DSA).</p>
+                    <a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards" target="_blank" rel="noopener">NIST</a>
+                </div>
+            </li>
+            <li data-topic="ransom">
+                <time datetime="2024-02">Févr. 2024</time>
+                <div>
+                    <h4>Opération Cronos contre LockBit</h4>
+                    <p>Les polices internationales perturbent le groupe de rançongiciel le plus actif au monde.</p>
+                    <a href="https://www.europol.europa.eu/media-press/newsroom/news/law-enforcement-disrupt-worlds-biggest-ransomware-operation" target="_blank" rel="noopener">Europol</a>
+                </div>
+            </li>
+        </ol>
+        <button class="btn btn-ghost news-more" id="news-more" aria-expanded="false">Voir toutes les actualités</button>
+    </section>
+
+    <!-- ===================== DOCUMENTS ===================== -->
+    <section id="documents" class="section" style="--sec: var(--c-projet)">
+        <p class="path">~/documents</p>
+        <h2 class="section-title">Documents</h2>
+        <p class="section-intro">Les pièces à consulter pour les épreuves. Les PDF s'ouvrent dans la visionneuse.</p>
+
+        <h3 class="doc-group">Épreuve E5, support et mise à disposition de services informatiques</h3>
+        <ul class="docs">
+            <li class="doc">
+                <span class="file-tag tag-pdf">PDF</span>
+                <div class="doc-text">
+                    <h3>Tableau de synthèse des réalisations professionnelles</h3>
+                    <p>Modèle officiel de l'annexe VI-1 de la circulaire nationale.</p>
+                </div>
+                <div class="doc-actions">
+                    <button data-view="tableau-compétences.pdf" data-title="Tableau de synthèse des réalisations professionnelles">Aperçu</button>
+                    <a href="tableau-compétences.pdf" download>Télécharger</a>
+                </div>
+            </li>
+            <li class="doc">
+                <span class="file-tag tag-pdf">PDF</span>
+                <div class="doc-text">
+                    <h3>Curriculum vitae</h3>
+                    <p>Formation, expériences et compétences.</p>
+                </div>
+                <div class="doc-actions">
+                    <button data-view="ARBAOUI-Ali-cv.pdf" data-title="Curriculum vitae">Aperçu</button>
+                    <a href="ARBAOUI-Ali-cv.pdf" download>Télécharger</a>
+                </div>
+            </li>
+        </ul>
+
+        <h3 class="doc-group">Épreuve E6, administration des systèmes et des réseaux</h3>
+        <ul class="docs">
+            <!-- Ajoute ici tes fiches descriptives E6 (annexe VII-1-A) en PDF :
+            <li class="doc">
+                <span class="file-tag tag-pdf">PDF</span>
+                <div class="doc-text"><h3>Fiche descriptive E6 : infrastructure complète</h3><p>Annexe VII-1-A.</p></div>
+                <div class="doc-actions">
+                    <button data-view="fiche-E6-infrastructure.pdf" data-title="Fiche descriptive E6">Aperçu</button>
+                    <a href="fiche-E6-infrastructure.pdf" download>Télécharger</a>
+                </div>
+            </li> -->
+            <li class="doc">
+                <span class="file-tag tag-docx">DOCX</span>
+                <div class="doc-text">
+                    <h3>Procédure d'installation AD/DNS</h3>
+                    <p>Promotion du contrôleur de domaine.</p>
+                </div>
+                <div class="doc-actions"><a href="documentation-AD.docx" download>Télécharger</a></div>
+            </li>
+            <li class="doc">
+                <span class="file-tag tag-docx">DOCX</span>
+                <div class="doc-text">
+                    <h3>Procédure d'installation DHCP</h3>
+                    <p>Installation du rôle et de l'étendue.</p>
+                </div>
+                <div class="doc-actions"><a href="documentation-DHCP.docx" download>Télécharger</a></div>
+            </li>
+        </ul>
+        <!-- Les attestations de stage et de présence en entreprise se déposent sur Cyclades :
+             évite de les publier ici, elles contiennent des informations personnelles. -->
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="section contact" style="--sec: var(--c-patrimoine)">
+        <div>
+            <p class="path">~/contact</p>
+            <h2 class="section-title">Me contacter</h2>
+            <p class="contact-lead">Je cherche à poursuivre en master cybersécurité à l'IPSSI, pour devenir administrateur systèmes et réseaux puis spécialiste sécurité.</p>
+        </div>
+        <ul class="contact-links">
+            <!-- Remplace par ton adresse e-mail -->
+            <li><a href="mailto:ton.adresse@exemple.fr" class="btn btn-primary" id="mail-link">M'écrire</a></li>
+            <li><button class="btn btn-ghost" id="copy-mail">Copier l'e-mail</button></li>
+            <li><a href="https://www.linkedin.com/in/ali-arbaoui-6868a738a/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a></li>
+            <li><a href="https://github.com/Alisuport" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a></li>
+        </ul>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="wrap footer-inner">
+        <p>© 2026 Ali Arbaoui · BTS SIO option SISR · IPSSI Saint-Quentin</p>
+        <p class="footer-updated">Mis à jour le <time datetime="2026-12-01">1er décembre 2026</time> <span class="session" aria-hidden="true">· session <span id="uptime">00:00</span></span></p>
+        <a href="#accueil">Retour en haut</a>
     </div>
-</section>
+</footer>
 
-    </main>
+<!-- Fiche détaillée d'une réalisation -->
+<dialog class="modal" id="project-dialog" aria-labelledby="modal-title">
+    <div class="modal-head">
+        <div>
+            <p class="project-ctx" id="modal-ctx"></p>
+            <h3 id="modal-title"></h3>
+        </div>
+        <button class="modal-close" aria-label="Fermer">×</button>
+    </div>
+    <dl class="modal-meta" id="modal-meta"></dl>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot">
+        <button class="modal-nav" id="modal-prev"><span aria-hidden="true">←</span> <span class="modal-nav-label"></span></button>
+        <button class="modal-copy" id="modal-copy">Copier le lien</button>
+        <button class="modal-nav" id="modal-next"><span class="modal-nav-label"></span> <span aria-hidden="true">→</span></button>
+    </div>
+</dialog>
 
-    <footer>
-        <p>© 2026 Ali Arbaoui • IPSSI • Portfolio SISR</p>
-    </footer>
+<!-- Visionneuse PDF -->
+<dialog class="modal viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="modal-head">
+        <h3 id="viewer-title"></h3>
+        <div class="viewer-actions">
+            <button class="btn btn-ghost btn-sm" id="viewer-full">Plein écran</button>
+            <a class="btn btn-ghost btn-sm" id="viewer-dl" download>Télécharger</a>
+            <button class="modal-close" aria-label="Fermer">×</button>
+        </div>
+    </div>
+    <div class="viewer-frame">
+        <p class="viewer-loading">Chargement du document…</p>
+        <iframe id="viewer-iframe" title="Aperçu du document"></iframe>
+    </div>
+</dialog>
 
-    <script>
-        function filterSelection(c) {
-            var x = document.getElementsByClassName("m-card-new");
-            if (c == "all") c = "";
-            for (var i = 0; i < x.length; i++) {
-                x[i].style.display = "none";
-                if (x[i].className.indexOf(c) > -1) x[i].style.display = "block";
-            }
-            var btns = document.getElementsByClassName("filter-btn");
-            for (var i = 0; i < btns.length; i++) {
-                btns[i].classList.remove("active");
-            }
-            event.currentTarget.classList.add("active");
-        }
-    </script>
+<!-- Palette de commandes (Ctrl + K) -->
+<dialog class="cmdk" id="cmdk" aria-label="Rechercher dans le portfolio">
+    <div class="cmdk-input">
+        <span class="prompt" aria-hidden="true">&gt;</span>
+        <input type="text" id="cmdk-q" placeholder="Une section, un projet, un savoir-faire, un document…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list">
+        <kbd>Échap</kbd>
+    </div>
+    <ul class="cmdk-list" id="cmdk-list" role="listbox"></ul>
+    <p class="cmdk-help"><kbd>↑</kbd><kbd>↓</kbd> naviguer <kbd>Entrée</kbd> ouvrir</p>
+</dialog>
+
+<a href="#accueil" class="to-top" aria-label="Retour en haut">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="ring-bg" cx="22" cy="22" r="19"/><circle class="ring" cx="22" cy="22" r="19"/><path d="M22 28V16M16 21l6-6 6 6"/></svg>
+</a>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-

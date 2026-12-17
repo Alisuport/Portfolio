@@ -5,18 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ali Arbaoui · Portfolio BTS SIO option SISR</title>
     <meta name="description" content="Portfolio BTS SIO option SISR d'Ali Arbaoui (IPSSI Saint-Quentin, alternance chez Vulcain) : parcours de professionnalisation, réalisations professionnelles, couverture du référentiel, épreuve E6, veille et documents.">
-    <meta name="theme-color" content="#0e1519">
+    <meta name="theme-color" content="#07060a">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <script>document.documentElement.classList.add('js')</script>
+    <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('cpBoot')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('cp-noboot')}catch(e){}</script>
     <script src="main.js" defer></script>
     <script src="fx.js" defer></script>
 </head>
 <body>
 
-<canvas id="netbg" aria-hidden="true"></canvas>
+<!-- ===== Effets d'ambiance (fx.js) ===== -->
+<div id="cpBoot" aria-hidden="true">
+    <div class="cp-boot-inner">
+        <p class="cp-boot-title">ALI://NETRUNNER</p>
+        <div id="cpBootLog"></div>
+        <div class="cp-boot-bar"><span></span></div>
+        <p class="cp-boot-skip">Cliquez ou appuyez sur une touche pour passer</p>
+    </div>
+</div>
+<div class="cp-floor" aria-hidden="true"></div>
+<div class="cp-skyline" aria-hidden="true"></div>
+<canvas id="cpRain" aria-hidden="true"></canvas>
+<div class="cp-glitchbars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="cp-scanlines" aria-hidden="true"></div>
+<div id="cpCursorRing" aria-hidden="true"><span></span></div>
+<div id="cpCursorDot" aria-hidden="true"><span></span></div>
 
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 
@@ -25,44 +40,66 @@
     <strong>Mode préparation.</strong> Les savoir-faire du référentiel pas encore couverts sont affichés en pointillés. Retirez <code>?prep</code> de l'adresse pour retrouver la vue jury.
 </div>
 
-<!-- ===================== NAVIGATION ===================== -->
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<!-- ===================== MENU LATÉRAL (façon interface de jeu) ===================== -->
 <nav class="nav" aria-label="Navigation principale">
-    <div class="scroll-progress" aria-hidden="true"></div>
-    <div class="wrap nav-inner">
-        <a href="#accueil" class="nav-logo"><span class="prompt">ali@sisr</span>:~$</a>
+    <div class="nav-top">
+        <a href="#accueil" class="nav-logo">
+            <span class="nav-logo-tag">ALI<b>//</b>ARBAOUI</span>
+            <span class="nav-logo-sub"><span class="prompt">ali@sisr</span>:~$ netrunner · sisr</span>
+        </a>
         <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
             <span class="nav-toggle-bar"></span>
             <span class="sr-only">Ouvrir le menu</span>
         </button>
-        <ul class="nav-links" id="nav-menu">
-            <li><a href="#parcours">Parcours</a></li>
-            <li><a href="#realisations">Réalisations</a></li>
-            <li><a href="#referentiel">Référentiel</a></li>
-            <li><a href="#e6">Épreuve E6</a></li>
-            <li><a href="#devpro">Dév. pro</a></li>
-            <li><a href="#veille">Veille</a></li>
-            <li><a href="#documents">Documents</a></li>
-            <li><button class="cmdk-trigger" type="button" aria-haspopup="dialog"><span>Rechercher</span><kbd>Ctrl K</kbd></button></li>
-            <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </div>
+    <div class="nav-links" id="nav-menu">
+        <p class="nav-group">// Menu</p>
+        <ul class="nav-main">
+            <li><a href="#parcours"><span class="nav-num">01</span>Parcours</a></li>
+            <li><a href="#realisations"><span class="nav-num">02</span>Réalisations</a></li>
+            <li><a href="#referentiel"><span class="nav-num">03</span>Référentiel</a></li>
+            <li><a href="#devpro"><span class="nav-num">04</span>Dév. pro</a></li>
+            <li><a href="#labo"><span class="nav-num">05</span>Labs</a></li>
+            <li><a href="#veille"><span class="nav-num">06</span>Veille</a></li>
+            <li><a href="#documents"><span class="nav-num">07</span>Documents</a></li>
         </ul>
+        <p class="nav-group">// Accès rapide jury</p>
+        <ul class="jury">
+            <li><button data-view="tableau-compétences.pdf" data-title="Tableau de synthèse des réalisations professionnelles"><i style="--j: var(--c-patrimoine)"></i>Tableau de synthèse</button></li>
+            <li><a href="#referentiel"><i style="--j: var(--c-presence)"></i>Couverture du référentiel</a></li>
+            <li><a href="#devpro"><i style="--j: var(--c-devpro)"></i>Développement professionnel</a></li>
+            <li><button data-view="ARBAOUI-Ali-cv.pdf" data-title="Curriculum vitae"><i style="--j: var(--c-incident)"></i>CV</button></li>
+        </ul>
+        <div class="nav-bottom">
+            <button class="cmdk-trigger" type="button" aria-haspopup="dialog"><span>Rechercher</span><kbd>Ctrl K</kbd></button>
+            <a href="#contact" class="nav-cta">Contact</a>
+            <p class="nav-hud" aria-hidden="true"><i></i><b>NET::ONLINE</b><span id="cpHudSec">00 // Accueil</span><span id="cpHudTime">--:--:--</span></p>
+        </div>
     </div>
 </nav>
 
+<div class="page">
+
 <!-- ===================== ACCUEIL ===================== -->
 <header id="accueil" class="hero">
-    <div class="hero-aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-    <div class="wrap hero-grid">
+    <div class="hero-grid">
         <div class="hero-text">
+            <span class="hero-kana" aria-hidden="true">ネットランナー</span>
+            <span class="hero-id" aria-hidden="true">ID // ALI-2077-SISR <i class="cp-barcode"></i></span>
             <p class="status"><span class="led" aria-hidden="true"></span>En alternance chez Vulcain</p>
-            <h1 class="hero-name">Ali<br>Arbaoui</h1>
-            <div class="cable-strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <p class="hero-class">Classe : Netrunner // SISR</p>
+            <h1 class="hero-name"><span>Ali</span><span class="glitch" data-text="Arbaoui">Arbaoui</span></h1>
             <p class="hero-cmd" aria-label="Technicien systèmes et réseaux">
                 <span class="prompt" aria-hidden="true">$</span>
                 <span class="typed" data-phrases="technicien systèmes et réseaux|admin Windows Server &amp; Active Directory|pare-feu pfSense configuré ✓|ping master-cybersécurité" aria-hidden="true">technicien systèmes et réseaux</span><span class="cursor" aria-hidden="true"></span>
             </p>
             <p class="hero-lead">
                 19 ans, en <strong>BTS SIO option SISR</strong> à l'IPSSI Saint-Quentin.
-                J'installe, je sécurise et je dépanne des infrastructures <strong>Windows Server</strong> et <strong>Linux</strong>.
+                <br>
+                Je suis technicien support en alternance chez <strong>Vulcain</strong>.
+                <br>
                 Objectif : un master en cybersécurité.
             </p>
             <div class="hero-actions">
@@ -74,17 +111,9 @@
                     </a>
                 </div>
             </div>
-            <!-- Chiffres calculés automatiquement à partir du contenu de la page -->
-            <dl class="stats">
-                <div style="--k: var(--c-patrimoine)"><dt>Réalisations</dt><dd data-stat="projects">0</dd></div>
-                <div style="--k: var(--c-presence)"><dt>Compétences du bloc couvertes</dt><dd data-stat="comps">0</dd></div>
-                <div style="--k: var(--c-violet)"><dt>Réalisations E6</dt><dd data-stat="e6">0</dd></div>
-                <div style="--k: var(--c-devpro)"><dt>Sources de veille</dt><dd data-stat="news">0</dd></div>
-            </dl>
         </div>
-
-        <!-- Terminal de présentation (se tape tout seul, voir fx.js) -->
-        <figure class="term" aria-label="Présentation en ligne de commande">
+        <div class="hero-side">
+            <figure class="term" aria-label="Présentation en ligne de commande">
             <div class="term-bar" aria-hidden="true">
                 <span></span><span></span><span></span>
                 <p>ali@sisr: ~</p>
@@ -107,31 +136,30 @@
                 <button data-view="ARBAOUI-Ali-cv.pdf" data-title="Curriculum vitae">cv.pdf</button>
             </div>
         </figure>
+        </div>
     </div>
+    <!-- Chiffres calculés automatiquement à partir du contenu de la page -->
+    <dl class="stats">
+                <div style="--k: var(--c-patrimoine)"><dt>Réalisations</dt><dd data-stat="projects">0</dd></div>
+                <div style="--k: var(--c-presence)"><dt>Compétences du bloc couvertes</dt><dd data-stat="comps">0</dd></div>
+                <div style="--k: var(--c-violet)"><dt>Réalisations E6</dt><dd data-stat="e6">0</dd></div>
+                <div style="--k: var(--c-devpro)"><dt>Sources de veille</dt><dd data-stat="news">0</dd></div>
+            </dl>
 </header>
 
-<!-- Accès rapide aux pièces que le jury consulte pendant l'oral -->
-<nav class="jury" aria-label="Accès rapide pour le jury">
-    <div class="wrap jury-inner">
-        <p>Accès rapide jury</p>
-        <ul>
-            <li><button data-view="tableau-compétences.pdf" data-title="Tableau de synthèse des réalisations professionnelles"><i style="--j: var(--c-patrimoine)"></i>Tableau de synthèse</button></li>
-            <li><a href="#referentiel"><i style="--j: var(--c-presence)"></i>Couverture du référentiel</a></li>
-            <li><a href="#e6"><i style="--j: var(--c-violet)"></i>Réalisations E6</a></li>
-            <li><a href="#devpro"><i style="--j: var(--c-devpro)"></i>Développement professionnel</a></li>
-            <li><button data-view="ARBAOUI-Ali-cv.pdf" data-title="Curriculum vitae"><i style="--j: var(--c-incident)"></i>CV</button></li>
-        </ul>
-    </div>
-</nav>
+<main id="contenu">
 
-<main id="contenu" class="wrap">
-
-    <!-- ===================== PARCOURS DE PROFESSIONNALISATION ===================== -->
+    <!-- ===================== 01 · PROFIL ===================== -->
     <section id="parcours" class="section" style="--sec: var(--c-incident)">
-        <p class="path">~/parcours</p>
-        <h2 class="section-title">Parcours de professionnalisation</h2>
-
-        <ol class="timeline">
+        <header class="cp-head" data-num="01">
+            <p class="path">~/profil</p>
+            <h2 class="section-title">Parcours de professionnalisation</h2>
+            
+        </header>
+        <div class="profile">
+            <div class="profile-path">
+                <h3 class="sub-title">Chronologie</h3>
+                <ol class="timeline">
             <li>
                 <span class="tl-date">2021</span>
                 <h3>Stage chez Damart</h3>
@@ -153,13 +181,13 @@
                 <p>Administrateur systèmes et réseaux, puis spécialiste sécurité.</p>
             </li>
         </ol>
-
-        <!-- Fiche de l'alternance : à ajuster avec tes vraies dates et missions -->
-        <article class="job spot">
+            </div>
+            <div class="profile-card">
+                <article class="job">
             <div class="job-head">
                 <div>
                     <p class="job-kind">Alternance · milieu professionnel</p>
-                    <h3>Vulcain, entreprise d'infogérance</h3>
+                    <h3>Vulcain</h3>
                 </div>
                 <p class="job-period">Depuis septembre 2025</p>
             </div>
@@ -170,7 +198,9 @@
                 <div><dt>Réalisations liées</dt><dd><a href="#realisations" data-project="support">Support utilisateur</a>, <a href="#realisations" data-project="glpi">GLPI</a>, <a href="#realisations" data-project="ad">Active Directory</a></dd></div>
             </dl>
         </article>
-
+            </div>
+        </div>
+        <h3 class="sub-title">Attributs</h3>
         <div class="skills">
             <div class="skill-group" style="--g: var(--c-presence)">
                 <h3>Systèmes</h3>
@@ -213,12 +243,13 @@
         <p class="hint">Les compétences soulignées ouvrent le projet où je les ai mises en œuvre.</p>
     </section>
 
-    <!-- ===================== RÉALISATIONS ===================== -->
+    <!-- ===================== 02 · RÉALISATIONS ===================== -->
     <section id="realisations" class="section" style="--sec: var(--c-patrimoine)">
-        <p class="path">~/realisations</p>
-        <h2 class="section-title">Réalisations professionnelles</h2>
-        <p class="section-intro">Chaque fiche précise la période, le cadre, l'environnement technologique, les savoir-faire du référentiel mobilisés et les productions associées, comme dans le tableau de synthèse.</p>
-
+        <header class="cp-head" data-num="02">
+            <p class="path">~/journal-des-missions</p>
+            <h2 class="section-title">Réalisations professionnelles</h2>
+            <p class="section-intro">Chaque fiche précise la période, le cadre, l'environnement technologique, les savoir-faire du référentiel mobilisés et les productions associées, comme dans le tableau de synthèse.</p>
+        </header>
         <div class="filters" role="group" aria-label="Filtrer les réalisations">
             <div class="filter-row">
                 <span class="filter-label" id="lbl-ctx">Cadre</span>
@@ -245,6 +276,7 @@
             <p class="filter-count" aria-live="polite"><span id="count">0</span> réalisations</p>
         </div>
 
+        
         <!--
             POUR AJOUTER UNE RÉALISATION : copie un <article> et remplis
             - data-id     : identifiant unique (sert aux liens et à l'adresse #projet-xxx)
@@ -409,65 +441,118 @@
         </div>
     </section>
 
-    <!-- ===================== RÉFÉRENTIEL ===================== -->
+    <!-- ===================== 03 · RÉFÉRENTIEL ===================== -->
     <section id="referentiel" class="section" style="--sec: var(--c-presence)">
-        <p class="path">~/referentiel</p>
-        <h2 class="section-title">Couverture du référentiel</h2>
-        <p class="section-intro">Bloc 1 « Support et mise à disposition de services informatiques ». Les réalisations couvrent ensemble les six compétences ; chaque savoir-faire coché est lié aux réalisations qui le prouvent.</p>
+        <header class="cp-head" data-num="03">
+            <p class="path">~/referentiel</p>
+            <h2 class="section-title">Référentiel BTS SIO</h2>
+            <p class="section-intro">Le programme officiel du BTS SIO, en trois blocs : le bloc 1 est commun aux deux options, le bloc 2 est celui de ma spécialité (SISR, pas SLAM) et le bloc 3, la cybersécurité, est ce que je veux approfondir plus tard.</p>
+        </header>
 
-        <div class="view-toggle" role="group" aria-label="Affichage du référentiel">
-            <button class="is-active" data-view-mode="tiles" aria-pressed="true">Compétences détaillées</button>
-            <button data-view-mode="matrix" aria-pressed="false">Matrice de couverture</button>
+        <nav class="bloc-rail" aria-label="Les trois blocs du référentiel">
+            <a href="#bloc-1" style="--bc: var(--accent)"><small>Bloc 1 // Tronc commun</small><strong>Support et mise à disposition de services informatiques</strong></a>
+            <a href="#bloc-2" style="--bc: var(--cyan)"><small>Bloc 2 // Spécialité SISR</small><strong>Administration des systèmes et des réseaux</strong></a>
+            <a href="#bloc-3" style="--bc: var(--red)"><small>Bloc 3 // Mon objectif</small><strong>Cybersécurité des services informatiques</strong></a>
+        </nav>
+
+        <!-- ===== Bloc 1 : tronc commun ===== -->
+        <div class="bloc" id="bloc-1" style="--bc: var(--accent)">
+            <header class="bloc-head">
+                <span class="bloc-n" aria-hidden="true">01</span>
+                <div class="bloc-id">
+                    <p class="bloc-kicker">Bloc 1 // Tronc commun SISR et SLAM</p>
+                    <h3 class="bloc-title">Support et mise à disposition de services informatiques</h3>
+                </div>
+            </header>
+            <div class="bloc-body">
+                <div class="bloc-comps">
+                    <article class="bloc-comp is-simple"><h3><span class="sf-code">1.1</span>Gérer le patrimoine informatique</h3></article>
+                    <article class="bloc-comp is-simple"><h3><span class="sf-code">1.2</span>Répondre aux incidents et aux demandes d'assistance et d'évolution</h3></article>
+                    <article class="bloc-comp is-simple"><h3><span class="sf-code">1.3</span>Développer la présence en ligne de l'organisation</h3></article>
+                    <article class="bloc-comp is-simple"><h3><span class="sf-code">1.4</span>Travailler en mode projet</h3></article>
+                    <article class="bloc-comp is-simple"><h3><span class="sf-code">1.5</span>Mettre à disposition des utilisateurs un service informatique</h3></article>
+                    <article class="bloc-comp is-simple"><h3><span class="sf-code">1.6</span>Organiser son développement professionnel</h3></article>
+                </div>
+            </div>
         </div>
 
-        <!-- Rempli automatiquement à partir des data-sub des réalisations -->
-        <div class="ref-grid" id="ref-tiles"></div>
+        <!-- ===== Bloc 2 : ma spécialité ===== -->
+        <div class="bloc" id="bloc-2" style="--bc: var(--cyan)">
+            <header class="bloc-head">
+                <span class="bloc-n" aria-hidden="true">02</span>
+                <div class="bloc-id">
+                    <p class="bloc-kicker">Bloc 2 // Spécialité</p>
+                    <h3 class="bloc-title">Administration des systèmes et des réseaux</h3>
+                </div>
+                <div class="spe" role="group" aria-label="Spécialité du BTS SIO">
+                    <span class="spe-opt is-on" aria-current="true"><i class="pwr" aria-hidden="true"></i><b>SISR</b><small>Solutions d'infrastructure, systèmes et réseaux</small></span>
+                    <span class="spe-opt is-off" aria-disabled="true" title="Spécialité non choisie"><i class="pwr" aria-hidden="true"></i><b>SLAM</b><small>Solutions logicielles et applications métiers</small><em>non choisie</em></span>
+                </div>
+            </header>
+            <div class="bloc-body">
+                <div class="bloc-comps">
+                    <article class="bloc-comp is-simple"><h3><span class="sf-code">2.1</span>Concevoir une solution d'infrastructure réseau</h3></article>
+                    <article class="bloc-comp is-simple"><h3><span class="sf-code">2.2</span>Installer, tester et déployer une solution d'infrastructure réseau</h3></article>
+                    <article class="bloc-comp is-simple"><h3><span class="sf-code">2.3</span>Exploiter, dépanner et superviser une solution d'infrastructure réseau</h3></article>
+                </div>
+            </div>
+        </div>
 
-        <div class="matrix-wrap" id="ref-matrix" hidden>
-            <table class="matrix">
-                <caption class="sr-only">Couverture des compétences du référentiel par réalisation</caption>
-                <thead></thead>
-                <tbody></tbody>
-                <tfoot></tfoot>
-            </table>
+        <!-- ===== Bloc 3 : cybersécurité, ce que je veux faire plus tard ===== -->
+        <div class="bloc bloc-next" id="bloc-3" style="--bc: var(--red)">
+            <header class="bloc-head">
+                <span class="bloc-n" aria-hidden="true">03</span>
+                <div class="bloc-id">
+                    <p class="bloc-kicker">Bloc 3 // Mon objectif</p>
+                    <h3 class="bloc-title">Cybersécurité des services informatiques</h3>
+                </div>
+                <div class="spe" role="group" aria-label="Spécialité du BTS SIO">
+                    <span class="spe-opt is-on" aria-current="true"><i class="pwr" aria-hidden="true"></i><b>SISR</b><small>Solutions d'infrastructure, systèmes et réseaux</small></span>
+                    <span class="spe-opt is-off" aria-disabled="true" title="Spécialité non choisie"><i class="pwr" aria-hidden="true"></i><b>SLAM</b><small>Solutions logicielles et applications métiers</small><em>non choisie</em></span>
+                </div>
+            </header>
+            <div class="bloc-body">
+                <p class="bloc-goal"><span>Plus tard</span>Poursuite en master cybersécurité à l'IPSSI, pour devenir administrateur systèmes et réseaux puis spécialiste sécurité.</p>
+                <div class="bloc-comps">
+                    <article class="bloc-comp is-simple"><h3><span class="sf-code">3.1</span>Protéger les données à caractère personnel</h3></article>
+                    <article class="bloc-comp is-simple"><h3><span class="sf-code">3.2</span>Préserver l'identité numérique de l'organisation</h3></article>
+                    <article class="bloc-comp is-simple"><h3><span class="sf-code">3.3</span>Sécuriser les équipements et les usages des utilisateurs</h3></article>
+                    <article class="bloc-comp is-simple"><h3><span class="sf-code">3.4</span>Garantir la disponibilité, l'intégrité et la confidentialité des services informatiques et des données de l'organisation face à des cyberattaques</h3></article>
+                    <article class="bloc-comp is-simple"><h3><span class="sf-code">3.5</span>Assurer la cybersécurité d'une infrastructure réseau, d'un système, d'un service</h3></article>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- ===================== ÉPREUVE E6 ===================== -->
-    <section id="e6" class="section" style="--sec: var(--c-violet)">
-        <p class="path">~/e6</p>
-        <h2 class="section-title">Épreuve E6, administration des systèmes et des réseaux</h2>
-        <p class="section-intro">Les réalisations retenues pour l'épreuve pratique, avec l'accès aux documents et ressources mentionné sur les fiches descriptives.</p>
-        <!-- Rempli automatiquement avec les réalisations marquées e6 dans data-ctx -->
-        <div class="e6-list" id="e6-list"></div>
-    </section>
+    
 
-    <!-- ===================== DÉVELOPPEMENT PROFESSIONNEL ===================== -->
+    <!-- ===================== 05 · DÉVELOPPEMENT PRO ===================== -->
     <section id="devpro" class="section" style="--sec: var(--c-devpro)">
-        <p class="path">~/developpement-pro</p>
-        <h2 class="section-title">Organiser son développement professionnel</h2>
-        <p class="section-intro">Les quatre savoir-faire de cette compétence, et où les retrouver dans le portfolio.</p>
-
+        <header class="cp-head" data-num="05">
+            <p class="path">~/developpement-pro</p>
+            <h2 class="section-title">Organiser son développement professionnel</h2>
+            <p class="section-intro">Les quatre savoir-faire de cette compétence, et où les retrouver dans le portfolio.</p>
+        </header>
         <div class="devpro-grid">
-            <a class="dp spot" href="#labo" style="--d: var(--c-violet)">
+            <a class="dp" href="#labo" style="--d: var(--c-violet)">
                 <span class="dp-code">D1</span>
                 <h3>Environnement d'apprentissage personnel</h3>
                 <p>Mon lab VirtualBox pour reproduire et tester les infrastructures avant de les documenter.</p>
                 <span class="dp-go">Voir le labo</span>
             </a>
-            <a class="dp spot" href="#veille" style="--d: var(--c-devpro)">
+            <a class="dp" href="#veille" style="--d: var(--c-devpro)">
                 <span class="dp-code">D2</span>
                 <h3>Veille informationnelle</h3>
                 <p>Deux sujets suivis avec Google Alertes, Feedly et Ransomware.live, vérifiés auprès de sources officielles.</p>
                 <span class="dp-go">Voir la veille</span>
             </a>
-            <a class="dp spot" href="https://www.linkedin.com/in/ali-arbaoui-6868a738a/" target="_blank" rel="noopener" style="--d: var(--c-presence)">
+            <a class="dp" href="https://www.linkedin.com/in/ali-arbaoui-6868a738a/" target="_blank" rel="noopener" style="--d: var(--c-presence)">
                 <span class="dp-code">D3</span>
                 <h3>Identité professionnelle</h3>
                 <p>Profil LinkedIn, dépôt GitHub et ce portfolio, tenus à jour.</p>
                 <span class="dp-go">Voir LinkedIn</span>
             </a>
-            <div class="dp spot" style="--d: var(--c-incident)">
+            <div class="dp" style="--d: var(--c-incident)">
                 <span class="dp-code">D4</span>
                 <h3>Projet professionnel</h3>
                 <p>Poursuite en master cybersécurité à l'IPSSI, pour devenir administrateur systèmes et réseaux puis spécialiste sécurité.</p>
@@ -485,13 +570,19 @@
         -->
     </section>
 
-    <!-- ===================== LABO ===================== -->
+    <!-- ===================== 06 · LABS (VirtualBox + Proxmox réunis) ===================== -->
     <section id="labo" class="section" style="--sec: var(--c-violet)">
-        <p class="path">~/labo</p>
-        <h2 class="section-title">Environnement de test</h2>
-        <p class="section-intro">Mon lab VirtualBox, où je reproduis l'infrastructure avant de la documenter.</p>
-        <!-- Adapte les noms, systèmes et rôles à tes vraies machines -->
-        <div class="lab">
+        <header class="cp-head" data-num="06">
+            <p class="path">~/labs</p>
+            <h2 class="section-title">Environnement de test</h2>
+            
+        </header>
+        <div class="labs">
+            <div class="lab-block">
+                <p class="lab-label">Lab 01 // Poste perso</p>
+                <h3 class="lab-title">VirtualBox</h3>
+                <p class="section-intro">Mon lab VirtualBox, où je reproduis l'infrastructure avant de la documenter.</p>
+                <div class="lab">
             <ul class="vm-grid">
                 <li class="vm vm-fw"><span class="vm-state" title="Machine allumée"></span><p class="vm-name">PFSENSE-FW</p><p class="vm-os">pfSense CE</p><p class="vm-role">Pare-feu, passerelle, NAT</p></li>
                 <li class="vm vm-win"><span class="vm-state"></span><p class="vm-name">SRV-AD01</p><p class="vm-os">Windows Server 2019</p><p class="vm-role">Contrôleur de domaine, DNS</p></li>
@@ -504,13 +595,12 @@
                 <figcaption>Capture de mon gestionnaire VirtualBox.</figcaption>
             </figure>
         </div>
-    </section>
-    <section id="labo" class="section" style="--sec: var(--c-violet)">
-        <p class="path">Baie informatique</p>
-        <h2 class="section-title">Proxmox</h2>
-        <p class="section-intro">La baie informatique que j'ai produit en cours pour compléter l'epreuve E6.</p>
-        <!-- Adapte les noms, systèmes et rôles à tes vraies machines -->
-        <div class="lab">
+            </div>
+            <div class="lab-block">
+                <p class="lab-label">Lab 02 // Baie informatique</p>
+                <h3 class="lab-title">Proxmox</h3>
+                <p class="section-intro">La baie informatique que j'ai produit en cours pour compléter l'epreuve E6.</p>
+                <div class="lab">
             <ul class="vm-grid">
                 <li class="vm vm-fw"><span class="vm-state" title="Machine allumée"></span><p class="vm-name">PFSENSE-FW</p><p class="vm-os">pfSense CE</p><p class="vm-role">Pare-feu, passerelle, NAT</p></li>
                 <li class="vm vm-win"><span class="vm-state"></span><p class="vm-name">SRV-AD01</p><p class="vm-os">Windows Server 2019</p><p class="vm-role">Contrôleur de domaine, DNS</p></li>
@@ -523,13 +613,17 @@
                 <figcaption>Capture de mon gestionnaire Proxmox.</figcaption>
             </figure>
         </div>
+            </div>
+        </div>
     </section>
 
-    <!-- ===================== VEILLE ===================== -->
+    <!-- ===================== 07 · VEILLE ===================== -->
     <section id="veille" class="section" style="--sec: var(--c-devpro)">
-        <p class="path">~/veille</p>
-        <h2 class="section-title">Veille technologique</h2>
-
+        <header class="cp-head" data-num="07">
+            <p class="path">~/veille</p>
+            <h2 class="section-title">Veille technologique</h2>
+            
+        </header>
         <div class="tabs" role="tablist" aria-label="Sujets de veille">
             <button role="tab" id="tab-quantique" aria-controls="panel-quantique" aria-selected="true">Ordinateur quantique et RSA</button>
             <button role="tab" id="tab-ransom" aria-controls="panel-ransom" aria-selected="false" tabindex="-1">Rançongiciels</button>
@@ -691,12 +785,13 @@
         <button class="btn btn-ghost news-more" id="news-more" aria-expanded="false">Voir toutes les actualités</button>
     </section>
 
-    <!-- ===================== DOCUMENTS ===================== -->
+    <!-- ===================== 08 · DOCUMENTS ===================== -->
     <section id="documents" class="section" style="--sec: var(--c-projet)">
-        <p class="path">~/documents</p>
-        <h2 class="section-title">Documents</h2>
-        <p class="section-intro">Les pièces à consulter pour les épreuves. Les PDF s'ouvrent dans la visionneuse.</p>
-
+        <header class="cp-head" data-num="08">
+            <p class="path">~/data-shards</p>
+            <h2 class="section-title">Documents</h2>
+            <p class="section-intro">Les pièces à consulter pour les épreuves. Les PDF s'ouvrent dans la visionneuse.</p>
+        </header>
         <h3 class="doc-group">Épreuve E5, support et mise à disposition de services informatiques</h3>
         <ul class="docs">
             <li class="doc">
@@ -717,7 +812,7 @@
                     <p>Formation, expériences et compétences.</p>
                 </div>
                 <div class="doc-actions">
-                    <button data-view="ARBAOUI-Ali-cv.pdf" data-title="Curriculum vitae">Aperçu</button>
+                    <button data-view="ARBAOUI-Ali-cv.pdf" data-title="Curriculum vitae" >Aperçu</button>
                     <a href="ARBAOUI-Ali-cv.pdf" download>Télécharger</a>
                 </div>
             </li>
@@ -750,14 +845,22 @@
                 </div>
                 <div class="doc-actions"><a href="documentation-DHCP.docx" download>Télécharger</a></div>
             </li>
+            <li class="doc">
+                <span class="file-tag tag-docx">DOCX</span>
+                <div class="doc-text">
+                    <h3>Procédure d'installation OPNSENSE</h3>
+                    <p>Installation et configuration du pare-feu OPNsense.</p>
+                </div>
+                <div class="doc-actions"><a href="Documentation OPNsense - installation et zones_1.pdf" download>Télécharger</a></div>
+            </li>
         </ul>
         <!-- Les attestations de stage et de présence en entreprise se déposent sur Cyclades :
              évite de les publier ici, elles contiennent des informations personnelles. -->
     </section>
 
-    <!-- ===================== CONTACT ===================== -->
+    <!-- ===================== 09 · CONTACT ===================== -->
     <section id="contact" class="section contact" style="--sec: var(--c-patrimoine)">
-        <div>
+        <div class="contact-text">
             <p class="path">~/contact</p>
             <h2 class="section-title">Me contacter</h2>
             <p class="contact-lead">Je cherche à poursuivre en master cybersécurité à l'IPSSI, pour devenir administrateur systèmes et réseaux puis spécialiste sécurité.</p>
@@ -773,12 +876,14 @@
 </main>
 
 <footer class="footer">
-    <div class="wrap footer-inner">
+    <div class="footer-inner">
         <p>© 2026 Ali Arbaoui · BTS SIO option SISR · IPSSI Saint-Quentin</p>
-        <p class="footer-updated">Mis à jour le <time datetime="2026-12-01">1er décembre 2026</time> <span class="session" aria-hidden="true">· session <span id="uptime">00:00</span></span></p>
+        <p class="footer-updated">Mis à jour le <time datetime="2026-12-01">1er décembre 2026</time></p>
         <a href="#accueil">Retour en haut</a>
     </div>
 </footer>
+
+</div>
 
 <!-- Fiche détaillée d'une réalisation -->
 <dialog class="modal" id="project-dialog" aria-labelledby="modal-title">

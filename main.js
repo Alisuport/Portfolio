@@ -197,7 +197,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* ---------- Référentiel : compétences détaillées (générées) ---------- */
     const esc = t => t.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+    /* La section Référentiel affiche le programme officiel (HTML statique) : ce bloc ne s'exécute que si les anciennes tuiles existent */
     const tiles = $('#ref-tiles');
+    if (tiles) {
     tiles.innerHTML = Object.keys(COMPS).map(k => {
         const inComp = projects.filter(p => p.dataset.comp.split(/\s+/).includes(k));
         const subs = Object.entries(SUBS).filter(([, v]) => v[0] === k);
@@ -251,10 +253,13 @@ document.addEventListener('DOMContentLoaded', () => {
             b.setAttribute('aria-pressed', String(on));
         });
     }));
+    }
 
     /* ---------- Épreuve E6 (générée à partir des réalisations marquées e6) ---------- */
     const e6 = projects.filter(p => p.dataset.ctx.split(/\s+/).includes('e6'));
     const e6List = $('#e6-list');
+    /* La section E6 est facultative : si #e6-list n'existe pas dans la page, on passe */
+    if (e6List) {
     e6List.innerHTML = e6.map((p, i) => {
         const res = p.querySelector('.details .doc-links');
         return `<article class="e6-card" style="--card-c: ${p.style.getPropertyValue('--card-c')}">
@@ -275,6 +280,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }).join('') + (prep && e6.length < 2
         ? '<div class="e6-missing">L\'épreuve E6 s\'appuie sur deux réalisations professionnelles. Ajoutez « e6 » au data-ctx de votre seconde réalisation.</div>' : '');
     $$('[data-open]', e6List).forEach(b => b.addEventListener('click', () => openProject(cardById(b.dataset.open))));
+    }
 
     /* ---------- Fenêtre de détail (avec lien direct et navigation) ---------- */
     const dialog = $('#project-dialog');
@@ -433,7 +439,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const cmdk = $('#cmdk'), q = $('#cmdk-q'), list = $('#cmdk-list');
     const commands = [
         ...$$('main section[id]').map(s => ({
-            group: 'Sections', label: s.querySelector('.section-title').textContent, hint: s.querySelector('.path')?.textContent || '',
+            group: 'Sections', label: s.querySelector('.section-title')?.textContent || s.id, hint: s.querySelector('.path')?.textContent || '',
+            keywords: s.textContent,
             run: () => goTo(s)
         })),
         ...projects.map(p => ({
@@ -449,8 +456,8 @@ document.addEventListener('DOMContentLoaded', () => {
         ...Object.entries(SUBS).map(([code, [k, label]]) => ({
             group: 'Savoir-faire', label: `${code} · ${label}`, hint: COMPS[k].short, color: `var(--c-${k})`,
             run: () => {
-                $('[data-view-mode="tiles"]').click();
                 const el = $(`#sf-${code}`);
+                if (!el) { goTo($('#referentiel')); return; }
                 el.scrollIntoView({ behavior: smooth, block: 'center' });
                 el.classList.add('is-flash');
                 setTimeout(() => el.classList.remove('is-flash'), 1600);
@@ -461,6 +468,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const dl = d.querySelector('[download]');
             return {
                 group: 'Documents', label: d.querySelector('h3').textContent, hint: view ? 'Aperçu' : 'Télécharger',
+                keywords: (view?.dataset.view || dl?.getAttribute('href') || '') + (/curriculum/i.test(d.textContent) ? ' cv' : ''),
                 run: () => view ? openDoc(view.dataset.view, view.dataset.title) : dl.click()
             };
         }),
@@ -551,5 +559,5 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    setupSpot();
+    // setupSpot(); // lumière qui suit la souris : retirée (thème sobre)
 });

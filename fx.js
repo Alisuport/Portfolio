@@ -1,215 +1,141 @@
-// Portfolio Ali Arbaoui · effets visuels (fond réseau, textes, trafic, inclinaison)
-// Tout est désactivé si le système demande de réduire les animations.
+// Portfolio Ali Arbaoui · effets d'ambiance "Cyberpunk 2077"
+// Écran de démarrage, skyline, pluie néon, flashs glitch, curseur viseur,
+// terminal qui se tape, horloge du menu et apparitions au défilement.
+// Tout est coupé si le système demande de réduire les animations.
 document.addEventListener('DOMContentLoaded', () => {
-
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
     const $ = (s, r = document) => r.querySelector(s);
     const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-    const CABLES = ['#f2953f', '#45c97e', '#5ea8ff', '#c9905f', '#9b8cff', '#ea6fae'];
 
-    /* =====================================================
-       1. FOND : un réseau vivant (nœuds, liens, paquets)
-       ===================================================== */
-    const canvas = $('#netbg');
-    const ctx = canvas.getContext('2d');
-    const LABELS = ['10.0.0.1', '192.168.10.254', ':443', ':53 dns', 'ssh :22', ':3389', 'dhcp :67', 'ldap :389', '172.16.0.0/12', 'gw', 'vlan 10', 'icmp', 'ad.local', 'tcp/ip', 'https', ':88 kerberos'];
-    let W, H, dpr, nodes = [], packets = [], mouse = { x: -9999, y: -9999, on: false };
-    let running = true, lastSpawn = 0;
-
-    function resize() {
-        dpr = Math.min(devicePixelRatio || 1, 1.5);
-        W = innerWidth; H = innerHeight;
-        canvas.width = W * dpr; canvas.height = H * dpr;
-        canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const count = Math.round(Math.min(78, Math.max(26, (W * H) / 21000)));
-        nodes = Array.from({ length: count }, (_, i) => ({
-            x: Math.random() * W, y: Math.random() * H,
-            vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18,
-            kind: Math.random() < .22 ? 'server' : 'host',
-            label: Math.random() < .2 ? LABELS[i % LABELS.length] : null,
-            color: CABLES[i % CABLES.length],
-            pulse: 0
-        }));
-        packets = [];
-    }
-
-    const LINK = 150;
-    function neighbors(n) {
-        return nodes.filter(m => m !== n && Math.hypot(m.x - n.x, m.y - n.y) < LINK);
-    }
-    function spawnPacket(from) {
-        const a = from || nodes[(Math.random() * nodes.length) | 0];
-        const nb = neighbors(a);
-        if (!nb.length) return;
-        const b = nb[(Math.random() * nb.length) | 0];
-        packets.push({ a, b, t: 0, speed: .008 + Math.random() * .012, color: a.color, hops: 2 + ((Math.random() * 3) | 0) });
-    }
-
-    function draw(now) {
-        ctx.clearRect(0, 0, W, H);
-
-        // déplacement très lent + légère attraction vers le curseur
-        for (const n of nodes) {
-            n.x += n.vx; n.y += n.vy;
-            if (n.x < -20) n.x = W + 20; if (n.x > W + 20) n.x = -20;
-            if (n.y < -20) n.y = H + 20; if (n.y > H + 20) n.y = -20;
-            if (mouse.on) {
-                const d = Math.hypot(mouse.x - n.x, mouse.y - n.y);
-                if (d < 200) { n.x += (mouse.x - n.x) * .0016; n.y += (mouse.y - n.y) * .0016; }
-            }
-            n.pulse *= .94;
-        }
-
-        // liens entre nœuds proches
-        ctx.lineWidth = 1;
-        for (let i = 0; i < nodes.length; i++) {
-            const a = nodes[i];
-            for (let j = i + 1; j < nodes.length; j++) {
-                const b = nodes[j];
-                const d = Math.hypot(a.x - b.x, a.y - b.y);
-                if (d < LINK) {
-                    ctx.strokeStyle = `rgba(140,170,190,${(1 - d / LINK) * .14})`;
-                    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-                }
-            }
-            // le curseur se comporte comme un poste qui rejoint le réseau
-            if (mouse.on) {
-                const d = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-                if (d < 190) {
-                    ctx.strokeStyle = `rgba(242,149,63,${(1 - d / 190) * .35})`;
-                    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
-                }
-            }
-        }
-
-        // nœuds : serveurs en carré, postes en rond
-        for (const n of nodes) {
-            const glow = n.pulse;
-            ctx.fillStyle = glow > .05 ? n.color : 'rgba(160,185,200,.35)';
-            if (glow > .05) { ctx.shadowColor = n.color; ctx.shadowBlur = 12 * glow; }
-            if (n.kind === 'server') ctx.fillRect(n.x - 3, n.y - 3, 6, 6);
-            else { ctx.beginPath(); ctx.arc(n.x, n.y, 2.2, 0, Math.PI * 2); ctx.fill(); }
-            ctx.shadowBlur = 0;
-            if (n.label) {
-                ctx.font = '10px "IBM Plex Mono", monospace';
-                ctx.fillStyle = `rgba(140,160,175,${.22 + glow * .5})`;
-                ctx.fillText(n.label, n.x + 7, n.y - 6);
-            }
-        }
-
-        // paquets qui voyagent de nœud en nœud
-        if (now - lastSpawn > 260 && packets.length < 26) { spawnPacket(); lastSpawn = now; }
-        for (let i = packets.length - 1; i >= 0; i--) {
-            const p = packets[i];
-            p.t += p.speed;
-            const x = p.a.x + (p.b.x - p.a.x) * p.t;
-            const y = p.a.y + (p.b.y - p.a.y) * p.t;
-            ctx.fillStyle = p.color;
-            ctx.shadowColor = p.color; ctx.shadowBlur = 10;
-            ctx.beginPath(); ctx.arc(x, y, 2.2, 0, Math.PI * 2); ctx.fill();
-            ctx.shadowBlur = 0;
-            // traînée
-            const tx = p.a.x + (p.b.x - p.a.x) * Math.max(0, p.t - .18);
-            const ty = p.a.y + (p.b.y - p.a.y) * Math.max(0, p.t - .18);
-            const g = ctx.createLinearGradient(tx, ty, x, y);
-            g.addColorStop(0, 'transparent'); g.addColorStop(1, p.color);
-            ctx.strokeStyle = g; ctx.lineWidth = 1.4;
-            ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(x, y); ctx.stroke();
-            ctx.lineWidth = 1;
-            if (p.t >= 1) {
-                p.b.pulse = 1;
-                packets.splice(i, 1);
-                if (p.hops > 0) {
-                    const nb = neighbors(p.b).filter(m => m !== p.a);
-                    if (nb.length) packets.push({ a: p.b, b: nb[(Math.random() * nb.length) | 0], t: 0, speed: p.speed, color: p.color, hops: p.hops - 1 });
-                }
-            }
-        }
-
-        // halo doux autour du curseur
-        if (mouse.on) {
-            const g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 220);
-            g.addColorStop(0, 'rgba(242,149,63,.07)'); g.addColorStop(1, 'transparent');
-            ctx.fillStyle = g; ctx.fillRect(mouse.x - 220, mouse.y - 220, 440, 440);
-        }
-
-        if (running) requestAnimationFrame(draw);
-    }
-
-    resize();
-    addEventListener('resize', () => { clearTimeout(resize.t); resize.t = setTimeout(resize, 150); });
-    if (reduce) {
-        draw(0); running = false; // une image fixe, sans mouvement
-    } else {
-        addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true; }, { passive: true });
-        document.addEventListener('pointerleave', () => { mouse.on = false; });
-        addEventListener('click', e => { // un clic émet une rafale de paquets depuis le nœud le plus proche
-            let best = null, bd = 1e9;
-            nodes.forEach(n => { const d = Math.hypot(n.x - e.clientX, n.y - e.clientY); if (d < bd) { bd = d; best = n; } });
-            if (best && bd < 160) { best.pulse = 1; for (let k = 0; k < 4; k++) spawnPacket(best); }
-        });
-        document.addEventListener('visibilitychange', () => {
-            running = !document.hidden;
-            if (running) requestAnimationFrame(draw);
-        });
-        requestAnimationFrame(draw);
-    }
-
-    if (reduce) return; // les effets suivants sont tous des animations
-
-    /* =====================================================
-       2. TEXTES : déchiffrement façon terminal
-       ===================================================== */
-    const GLYPHS = '01<>/\\#$%&*+=?ABCDEF{}[]';
-    function decrypt(el, duration = 750) {
-        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-        const parts = [];
-        while (walker.nextNode()) if (walker.currentNode.nodeValue.trim()) parts.push({ node: walker.currentNode, text: walker.currentNode.nodeValue });
-        const start = performance.now();
-        el.classList.add('is-decrypting');
-        const frame = now => {
-            const t = Math.min((now - start) / duration, 1);
-            parts.forEach(({ node, text }) => {
-                const done = Math.floor(text.length * t);
-                node.nodeValue = text.slice(0, done) + text.slice(done).replace(/\S/g, () => GLYPHS[(Math.random() * GLYPHS.length) | 0]);
-            });
-            if (t < 1) requestAnimationFrame(frame);
-            else { parts.forEach(({ node, text }) => { node.nodeValue = text; }); el.classList.remove('is-decrypting'); }
+    /* ===== 1. ÉCRAN DE DÉMARRAGE (une fois par session) ===== */
+    const boot = $('#cpBoot');
+    if (boot) {
+        let fini = false;
+        const terminer = () => {
+            if (fini) return;
+            fini = true;
+            boot.classList.add('done');
+            try { sessionStorage.setItem('cpBoot', '1'); } catch (e) {}
+            setTimeout(() => boot.remove(), 500);
         };
-        requestAnimationFrame(frame);
+        if (reduce || document.documentElement.classList.contains('cp-noboot')) boot.remove();
+        else {
+            const log = $('#cpBootLog'), barre = $('.cp-boot-bar span', boot);
+            const lignes = [
+                ['> Initialisation NETRUNNER_OS v2.0.77'],
+                ['> Connexion au réseau de Night City ......', 'ok', '[ OK ]'],
+                ['> Analyse ICE du pare-feu ................', 'ok', '[ BYPASS ]'],
+                ['> Chargement du profil : ALI ARBAOUI'],
+                ['> Option : SISR // Alternance Vulcain ......', 'ok', '[ OK ]'],
+                ['> Accès autorisé. Bienvenue, choom.', 'warn'],
+            ];
+            lignes.forEach(([texte, cls, etat], i) => setTimeout(() => {
+                if (fini) return;
+                const p = document.createElement('div');
+                p.textContent = texte + (etat ? ' ' : '');
+                if (etat) { const s = document.createElement('span'); s.className = cls; s.textContent = etat; p.appendChild(s); }
+                else if (cls) p.className = cls;
+                log.appendChild(p);
+                barre.style.transform = `scaleX(${(i + 1) / lignes.length})`;
+            }, i * 230));
+            setTimeout(terminer, lignes.length * 230 + 450);
+            boot.addEventListener('click', terminer);
+            document.addEventListener('keydown', terminer, { once: true });
+        }
     }
 
-    // Le nom se déchiffre au chargement
-    setTimeout(() => decrypt($('.hero-name'), 900), 150);
+    /* ===== 2. SKYLINE DE NIGHT CITY (dessinée une seule fois) ===== */
+    const skyline = $('.cp-skyline');
+    if (skyline) {
+        let graine = 2077;
+        const alea = () => ((graine = (graine * 16807) % 2147483647) / 2147483647);
+        const W = 1600, H = 420, cols = ['#fcee0a', '#5ef6ff', '#f75049'];
+        let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">`;
+        [[0.55, '#160c14', 0.75, 60, 130], [1, '#09060a', 1, 40, 110]].forEach(([haut, fond, opa, lMin, lVar]) => {
+            let x = -20, imm = '', fen = '';
+            while (x < W) {
+                const l = lMin + alea() * lVar, h = (90 + alea() * 300) * haut, y = H - h;
+                imm += `<rect x="${x | 0}" y="${y | 0}" width="${l | 0}" height="${h | 0}"/>`;
+                if (alea() < 0.25) imm += `<rect x="${(x + l / 2) | 0}" y="${(y - 30) | 0}" width="2" height="30"/>`;
+                if (opa === 1) {
+                    for (let fy = y + 12; fy < H - 10; fy += 14)
+                        for (let fx = x + 6; fx < x + l - 6; fx += 10)
+                            if (alea() < 0.07) fen += `<rect x="${fx | 0}" y="${fy | 0}" width="4" height="3" fill="${cols[(alea() * 3) | 0]}" opacity="${(0.35 + alea() * 0.5).toFixed(2)}"/>`;
+                    if (alea() < 0.12 && h > 150) fen += `<rect x="${(x + 4) | 0}" y="${(y + 20) | 0}" width="3" height="${(40 + alea() * 60) | 0}" fill="${cols[(alea() * 3) | 0]}" opacity="0.8"/>`;
+                }
+                x += l + alea() * 8;
+            }
+            svg += `<g fill="${fond}" opacity="${opa}">${imm}</g>${fen}`;
+        });
+        skyline.innerHTML = svg + '</svg>';
+    }
 
-    // Titres de section et chemins ~/xxx quand ils arrivent à l'écran
-    const typePath = el => {
-        const text = el.textContent;
-        el.textContent = '';
-        let i = 0;
-        const tick = () => { el.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(tick, 28); };
-        tick();
-    };
-    const titleIO = new IntersectionObserver(entries => entries.forEach(en => {
-        if (!en.isIntersecting) return;
-        titleIO.unobserve(en.target);
-        const path = en.target.querySelector('.path');
-        const title = en.target.querySelector('.section-title');
-        if (path) typePath(path);
-        if (title) setTimeout(() => decrypt(title, 650), 120);
-    }), { threshold: .25 });
-    $$('main .section').forEach(s => titleIO.observe(s));
+    /* ===== 3. HORLOGE + SECTION AFFICHÉE dans le menu ===== */
+    const hudTime = $('#cpHudTime'), hudSec = $('#cpHudSec');
+    const deux = n => String(n).padStart(2, '0');
+    const tick = () => { const d = new Date(); if (hudTime) hudTime.textContent = `${deux(d.getHours())}:${deux(d.getMinutes())}:${deux(d.getSeconds())}`; };
+    tick(); setInterval(tick, 1000);
+    if (hudSec) {
+        const io = new IntersectionObserver(es => es.forEach(e => {
+            if (!e.isIntersecting) return;
+            const head = e.target.querySelector('.cp-head');
+            const titre = e.target.querySelector('.section-title');
+            hudSec.textContent = e.target.id === 'accueil' ? '00 // Accueil'
+                : `${head ? head.dataset.num : '09'} // ${titre ? titre.textContent.split(',')[0].slice(0, 22) : ''}`;
+        }), { rootMargin: '-45% 0px -50% 0px' });
+        $$('#accueil, main section[id]').forEach(s => io.observe(s));
+    }
 
-    /* =====================================================
-       3. TERMINAL DU HERO : plusieurs commandes en boucle
-       ===================================================== */
+    if (reduce) return;   // tout ce qui suit est animé
+
+    /* ===== 4. PLUIE NÉON (en pause pendant le défilement) ===== */
+    const pluie = $('#cpRain');
+    if (pluie) {
+        const ctx = pluie.getContext('2d');
+        const NB = (navigator.hardwareConcurrency || 8) <= 4 ? 60 : 110, IPS = 30;
+        let W = 0, H = 0, gouttes = [], raf = null, dernier = 0, defile = false, fin = null;
+        const nouvelle = haut => ({ x: Math.random() * W * 1.2, y: haut ? -Math.random() * H : Math.random() * H, v: 9 + Math.random() * 9, l: 10 + Math.random() * 22, c: Math.random() < 0.18 });
+        const taille = () => { W = pluie.width = innerWidth; H = pluie.height = innerHeight; gouttes = Array.from({ length: NB }, () => nouvelle(false)); };
+        const dessiner = (t = performance.now()) => {
+            if (defile || document.hidden) { raf = null; return; }
+            raf = requestAnimationFrame(dessiner);
+            if (t - dernier < 1000 / IPS - 2) return;
+            dernier = t;
+            ctx.clearRect(0, 0, W, H);
+            for (const coul of [false, true]) {
+                ctx.strokeStyle = coul ? 'rgba(94,246,255,0.32)' : 'rgba(200,190,210,0.13)';
+                ctx.beginPath();
+                for (const g of gouttes) if (g.c === coul) { ctx.moveTo(g.x, g.y); ctx.lineTo(g.x - g.l * 0.18, g.y + g.l); }
+                ctx.stroke();
+            }
+            gouttes.forEach((g, i) => { g.y += g.v; g.x -= g.v * 0.18; if (g.y > H) gouttes[i] = nouvelle(true); });
+        };
+        addEventListener('resize', taille);
+        addEventListener('scroll', () => { defile = true; clearTimeout(fin); fin = setTimeout(() => { defile = false; if (!raf) dessiner(); }, 200); }, { passive: true });
+        document.addEventListener('visibilitychange', () => { if (!document.hidden && !raf) dessiner(); });
+        taille(); dessiner();
+    }
+
+    /* ===== 5. FLASH DE GLITCH OCCASIONNEL ===== */
+    const barres = $('.cp-glitchbars');
+    if (barres) {
+        const flash = () => {
+            if (!document.hidden) {
+                barres.classList.add('on');
+                setTimeout(() => barres.classList.remove('on'), 90);
+                setTimeout(() => { barres.classList.add('on'); setTimeout(() => barres.classList.remove('on'), 60); }, 160);
+            }
+            setTimeout(flash, 9000 + Math.random() * 9000);
+        };
+        setTimeout(flash, 6000);
+    }
+
+    /* ===== 6. ACCUEIL : métier qui change + terminal qui se tape ===== */
     const typed = $('.typed');
     if (typed) {
         const phrases = typed.dataset.phrases.split('|');
         let p = 0;
-        typed.textContent = '';
         const type = (text, i = 0) => {
             typed.textContent = text.slice(0, i);
             if (i < text.length) setTimeout(() => type(text, i + 1), 38 + Math.random() * 45);
@@ -220,15 +146,12 @@ document.addEventListener('DOMContentLoaded', () => {
             if (i > 0) setTimeout(() => erase(text, i - 1), 18);
             else { p = (p + 1) % phrases.length; setTimeout(() => type(phrases[p]), 350); }
         };
-        setTimeout(() => type(phrases[0]), 900);
+        setTimeout(() => erase(phrases[0], phrases[0].length), 3200);
     }
-
-    /* =====================================================
-       4. TERMINAL DE PRÉSENTATION : les commandes se tapent
-       ===================================================== */
-    const term = $('#term');
-    if (term) {
-        const lines = [...term.children];
+    const term = $('.term');
+    const termBody = $('#term');
+    if (term && termBody) {
+        const lines = [...termBody.children];
         term.classList.add('is-typing');
         let k = 0;
         const typeCmd = (el, done) => {
@@ -237,77 +160,49 @@ document.addEventListener('DOMContentLoaded', () => {
             const text = cmd.textContent;
             cmd.textContent = '';
             let i = 0;
-            const tick = () => {
-                cmd.textContent = text.slice(0, ++i);
-                if (i < text.length) setTimeout(tick, 45 + Math.random() * 55);
-                else setTimeout(done, 260);
-            };
-            setTimeout(tick, 200);
+            const t = () => { cmd.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(t, 40 + Math.random() * 45); else setTimeout(done, 220); };
+            setTimeout(t, 150);
         };
         const next = () => {
             if (k >= lines.length) { term.classList.remove('is-typing'); return; }
             const el = lines[k++];
             el.classList.add('is-shown');
-            if (el.classList.contains('t-line')) typeCmd(el, next);
-            else setTimeout(next, 180);
+            if (el.classList.contains('t-line')) typeCmd(el, next); else setTimeout(next, 140);
         };
-        setTimeout(next, 900);
+        setTimeout(next, document.documentElement.classList.contains('cp-noboot') ? 500 : 2200);
     }
 
-    /* =====================================================
-       5. APPARITION AU DÉFILEMENT, décalée par groupe
-       ===================================================== */
-    const revealSel = '.timeline li, .job, .skill-group, .project, .ref, .e6-card, .dp, .vm, .lab-shot, .doc, .method li, .news li, .veille-tools, .filters';
-    const revealEls = $$(revealSel);
-    revealEls.forEach(el => {
+    /* ===== 7. APPARITIONS AU DÉFILEMENT ===== */
+    const sel = '.timeline li, .job, .skill-group, .project, .ref, .e6-card, .dp, .vm, .lab-shot, .doc, .method li, .news li, .veille-tools, .filters, .lab-block';
+    const els = $$(sel);
+    els.forEach(el => {
         el.classList.add('reveal');
-        const sibs = [...el.parentElement.children].filter(c => c.matches(revealSel));
-        el.style.setProperty('--ri', Math.min(sibs.indexOf(el), 8));
+        const sibs = [...el.parentElement.children].filter(c => c.matches(sel));
+        el.style.setProperty('--ri', Math.min(sibs.indexOf(el), 6));
     });
-    const revealIO = new IntersectionObserver(entries => entries.forEach(en => {
-        if (en.isIntersecting) { en.target.classList.add('is-in'); revealIO.unobserve(en.target); }
-    }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
-    revealEls.forEach(el => revealIO.observe(el));
+    const revealIO = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); revealIO.unobserve(e.target); }
+    }), { threshold: .1, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(el => revealIO.observe(el));
+    $$('main .section').forEach(s => revealIO.observe(s));   // déclenche le glitch du titre
 
-    /* Durée de la session, façon "uptime" */
-    const up = $('#uptime');
-    const t0 = Date.now();
-    setInterval(() => {
-        const s = Math.floor((Date.now() - t0) / 1000);
-        up.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
-    }, 1000);
-
+    /* ===== 8. CURSEUR VISEUR (souris uniquement) ===== */
     if (!finePointer) return;
-
-    /* =====================================================
-       6. INCLINAISON 3D des cartes + boutons aimantés
-       ===================================================== */
-    $$('.project, .e6-card, .dp, .job').forEach(card => {
-        card.classList.add('tilt');
-        card.addEventListener('pointermove', e => {
-            const r = card.getBoundingClientRect();
-            const px = (e.clientX - r.left) / r.width - .5;
-            const py = (e.clientY - r.top) / r.height - .5;
-            card.style.setProperty('--ry', (px * 7).toFixed(2) + 'deg');
-            card.style.setProperty('--rx', (-py * 7).toFixed(2) + 'deg');
-        });
-        card.addEventListener('pointerleave', () => {
-            card.style.setProperty('--ry', '0deg');
-            card.style.setProperty('--rx', '0deg');
-        });
-    });
-
-    $$('.btn-primary, .nav-cta').forEach(btn => {
-        btn.classList.add('magnet');
-        btn.addEventListener('pointermove', e => {
-            const r = btn.getBoundingClientRect();
-            btn.style.setProperty('--mx2', ((e.clientX - r.left - r.width / 2) * .22).toFixed(1) + 'px');
-            btn.style.setProperty('--my2', ((e.clientY - r.top - r.height / 2) * .3).toFixed(1) + 'px');
-        });
-        btn.addEventListener('pointerleave', () => {
-            btn.style.setProperty('--mx2', '0px');
-            btn.style.setProperty('--my2', '0px');
-        });
-    });
-
+    const dot = $('#cpCursorDot'), ring = $('#cpCursorRing'), html = document.documentElement;
+    let mx = -100, my = -100, rx = -100, ry = -100, actif = false;
+    addEventListener('pointermove', e => {
+        mx = e.clientX; my = e.clientY;
+        dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+        if (!actif) { actif = true; rx = mx; ry = my; html.classList.add('cursor-on'); requestAnimationFrame(suivre); }
+        html.classList.remove('cursor-out');
+        html.classList.toggle('cursor-hover', !!e.target.closest('a, button, [role="tab"], [role="option"], input, .chip'));
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => html.classList.add('cursor-out'));
+    addEventListener('pointerdown', () => html.classList.add('cursor-down'));
+    addEventListener('pointerup', () => html.classList.remove('cursor-down'));
+    function suivre() {
+        rx += (mx - rx) * 0.22; ry += (my - ry) * 0.22;
+        ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+        requestAnimationFrame(suivre);
+    }
 });
